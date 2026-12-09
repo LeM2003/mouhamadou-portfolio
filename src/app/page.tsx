@@ -182,6 +182,23 @@ export default function Home() {
             Le travail, <span className="italic text-[#8CA5FF]">avant les promesses.</span>
           </h2>
           <FeaturedProjects items={featured} />
+          <div className="mt-10 border-t border-[#383D40] pt-6">
+            <h3 className="font-mono text-xs uppercase tracking-[0.15em] text-[#B9C0C8]">
+              Autres études de cas
+            </h3>
+            <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+              <li>
+                <Link href="/projects/ndimbeul" className="inline-block py-1 text-[#8CA5FF] underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4">
+                  Ndimbeul : vendre sans stock au Sénégal
+                </Link>
+              </li>
+              <li>
+                <Link href="/projects/mce-senegal" className="inline-block py-1 text-[#8CA5FF] underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4">
+                  MCE Sénégal : refonte d’un site et de son espace candidatures
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
