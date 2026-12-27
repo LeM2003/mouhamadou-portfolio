@@ -11,24 +11,24 @@ export const metadata: Metadata = {
 const focuses = [
   {
     num: "01",
-    category: "Travail",
-    title: "Développeur et Data Analyst junior @Auryntix",
+    category: "Projet en production",
+    title: "NDIMBEUL",
     description:
-      "Cadrage et développement du site de l'agence, refonte d'un site d'entreprise de WordPress vers Next.js. Partenariat stratégique signé avec Zeksta Technology (Inde) pour accélérer la transformation digitale en Afrique.",
+      "Plateforme pour vendre sans stock au Sénégal : catalogue, commandes, paiement à la livraison, commissions des vendeurs. J'y travaille comme développeur (ndimbeul.app).",
   },
   {
     num: "02",
-    category: "Projets en Production",
-    title: "Personal OS V2 · Liggeyo Campus",
+    category: "Projet en production",
+    title: "Liggeyo Campus, par Liggeyo Groupe",
     description:
-      "Personal OS V2 : dashboard IA local-first pour étudiants et entrepreneurs africains (personal-os.click). Liggeyo Campus, par Liggeyo Groupe : SaaS LMS marque blanche (Cockpit + espace formateur), avec Olèle Systems comme école partenaire fondatrice en production. Les deux sur Next.js 16 + Supabase + Vercel.",
+      "Mon produit : chaque formateur a son école en ligne, vend ses cours et reçoit ses paiements par Wave ou Orange Money (liggeyo.com).",
   },
   {
     num: "03",
-    category: "Études & Stack",
-    title: "Master Data Science & IA · UMEF Dakar",
+    category: "Études",
+    title: "Master Data Science et IA, Swiss UMEF Dakar",
     description:
-      "Combinaison de la rigueur data, du sens produit et de l'automatisation intelligente. Stack active : Next.js · TypeScript · React · Supabase · Tailwind · Python · LLMs · Vercel.",
+      "Je suis mes cours en parallèle de mes projets, jusqu'en novembre 2027.",
   },
 ];
 
@@ -71,14 +71,14 @@ export default function NowPage() {
             </h1>
             <p className="mt-8 text-lg md:text-xl text-[var(--muted)] leading-relaxed max-w-2xl">
               Inspiré par le concept de Derek Sivers, cette page est une réponse à la question : 
-              « Qu&apos;est-ce que tu fais en ce moment ? » Elle est mise à jour mensuellement.
+              « Qu&apos;est-ce que tu fais en ce moment ? »
             </p>
           </div>
           <div className="col-span-12 md:col-span-4 flex md:justify-end text-right font-mono text-sm text-[var(--muted)]">
             <div>
               <span className="text-[var(--foreground)] font-medium">Dernière mise à jour</span>
               <br />
-              Juin 2026 · Depuis Dakar 🇸🇳
+              Décembre 2026 · Depuis Dakar 🇸🇳
             </div>
           </div>
         </div>
