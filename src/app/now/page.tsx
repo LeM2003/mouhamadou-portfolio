@@ -12,7 +12,7 @@ const focuses = [
   {
     num: "01",
     category: "Product & Leadership",
-    title: "Product Owner @Auryntix",
+    title: "Développeur et Data Analyst junior @Auryntix",
     description:
       "Transformation d'une vision en roadmap produit, priorisation des besoins, coordination de l'équipe technique et pilotage de la delivery. Partenariat stratégique signé avec Zeksta Technology (Inde) pour accélérer la transformation digitale en Afrique.",
   },
