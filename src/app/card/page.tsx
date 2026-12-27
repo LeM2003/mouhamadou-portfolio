@@ -21,7 +21,7 @@ const CONTACT = {
   fullName: "Mouhamadou Diouf",
   firstName: "Mouhamadou",
   lastName: "Diouf",
-  title: "AI Product Builder · Product Owner",
+  title: "AI Product Builder · Développeur web et IA",
   org: "Auryntix",
   location: "Dakar, Sénégal",
   email: "Mouhamadoud_Diouf@proton.me",

@@ -33,7 +33,7 @@ const preuves = [
     titre: "Expertise",
     accroche: "Produit, données et IA.",
     detail:
-      "Licence en statistiques et informatique décisionnelle (BEM Dakar, mention Très Bien). Master en Data Science et IA en cours (SWISS UMEF). Product Owner chez Auryntix. Deuxième sur neuf équipes au bootcamp IA et Machine Learning GalsenAI × Umef Tech Community, avec SénéCare AI.",
+      "Licence en statistiques et informatique décisionnelle (BEM Dakar, mémoire mention Très Bien). Master en Data Science et IA en cours (SWISS UMEF). Deuxième sur neuf équipes au bootcamp IA et Machine Learning GalsenAI × Umef Tech Community, avec SénéCare AI.",
     lien: { label: "Lire le post LinkedIn", href: "https://lnkd.in/p/egf2ctnv" },
   },
 ] as const;
@@ -119,7 +119,7 @@ export default function Home() {
       {/* ── 01 — Premier écran ─────────────────────────────── */}
       <section className="px-6 md:px-12 lg:px-20 pt-12 md:pt-20 pb-16 max-w-6xl mx-auto w-full">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-10">
-          AI Product Builder · Product Owner — Dakar, Sénégal · Collaboration à distance
+          AI Product Builder · Développeur web et IA — Dakar, Sénégal · Collaboration à distance
         </p>
 
         <div className="md:grid md:grid-cols-[1fr_auto] md:gap-16 md:items-start">
@@ -143,11 +143,11 @@ export default function Home() {
 
         <div className="mt-16 pt-8 border-t border-[var(--hairline)] grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
           <p className="font-[family-name:var(--font-display)] text-2xl md:text-3xl leading-snug">
-            Des idées aux produits qui servent.
+            Je construis des produits web avec l&apos;IA, du besoin jusqu&apos;à la mise en ligne.
           </p>
           <p className="text-base md:text-lg text-[var(--muted)] leading-relaxed">
-            Je développe des applications web, transforme les données en outils de décision et
-            intègre l&apos;IA à vos usages.
+            Le plus abouti : Liggeyo Campus. Une école y vend ses cours, reçoit ses paiements par
+            Wave ou Orange Money et suit ses élèves, de l&apos;inscription à l&apos;attestation.
           </p>
         </div>
 
@@ -168,6 +168,16 @@ export default function Home() {
             Demander une estimation →
           </a>
         </div>
+        <p className="mt-8 text-sm text-[var(--muted)]">
+          Vous recrutez ?{" "}
+          <Link href="/collaboration" className="text-[var(--accent)] underline underline-offset-4">
+            Voir mon CV
+          </Link>
+          {" · "}
+          <Link href="/projects/liggeyo" className="text-[var(--accent)] underline underline-offset-4">
+            Voir Liggeyo Campus en détail
+          </Link>
+        </p>
       </section>
 
       {/* ── 02 — Réalisations (section sombre) ─────────────── */}

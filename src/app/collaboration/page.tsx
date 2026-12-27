@@ -10,7 +10,7 @@ import { JARGON_BENEFITS } from "@/lib/jargon";
 export const metadata: Metadata = {
   title: "Collaboration — Mouhamadou Diouf",
   description:
-    "Parcours, stack et projets clés de Mouhamadou Diouf — Product Owner & builder à Dakar, ouvert à une collaboration long terme ou un CDI remote.",
+    "Parcours, stack et projets clés de Mouhamadou Diouf — développeur web et IA à Dakar, ouvert à une collaboration long terme ou un CDI remote.",
   alternates: { canonical: "/collaboration" },
 };
 
@@ -54,7 +54,7 @@ export default function CollaborationPage() {
         </h1>
 
         <p className="relative mt-8 text-lg md:text-xl text-[var(--muted)] leading-relaxed max-w-2xl">
-          Product Owner & développeur full-cycle basé à Dakar, fuseau EU-friendly. Je gère un
+          Développeur web et IA basé à Dakar, fuseau EU-friendly. Je gère un
           produit de la roadmap au déploiement — pas juste la partie qui m&apos;arrange. Master
           Data Science / IA en cours, produits en production, ouvert à une collaboration long
           terme ou un poste salarié remote/hybride.
