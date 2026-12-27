@@ -152,7 +152,7 @@ export const intents: Intent[] = [
       { kind: "route", path: "/card", label: "Carte de visite" },
     ],
     response: () =>
-      "AI Product Builder à Dakar. Master Data Science / IA en cours à UMEF. Je conçois des produits où l'IA est une décision d'architecture, pas un add-on marketing.",
+      "Développeur web et IA à Dakar. Master Data Science / IA en cours à UMEF. Je conçois des produits où l'IA est une décision d'architecture, pas un add-on marketing.",
   },
   {
     id: "ecommerce-shopify",

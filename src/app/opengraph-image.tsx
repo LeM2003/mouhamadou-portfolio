@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 // Carte d'aperçu (LinkedIn, WhatsApp, X…) quand on partage le lien du site.
 // Couleurs = tokens du site : clair #EDF2F2, encre #0B2028, bleu-vert #055573.
-export const alt = "Mouhamadou Diouf — AI Product Builder · Développeur web et IA · Dakar";
+export const alt = "Mouhamadou Diouf — Développeur web et IA · Dakar";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -33,7 +33,7 @@ export default async function OpengraphImage() {
             Mouhamadou Diouf
           </div>
           <div style={{ fontSize: 34, color: "#2B4550", marginTop: 24, lineHeight: 1.3 }}>
-            AI Product Builder · Développeur web et IA
+            Développeur web et IA
           </div>
           <div style={{ fontSize: 28, color: "#055573", marginTop: 32 }}>
             Dakar · Créateur de Liggeyo

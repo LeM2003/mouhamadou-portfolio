@@ -49,7 +49,7 @@ export default function CollaborationPage() {
         </div>
 
         <h1 className="relative font-[family-name:var(--font-display)] text-5xl md:text-7xl font-normal leading-[0.95] tracking-tight max-w-4xl">
-          Un product builder qui{" "}
+          Un développeur web et IA qui{" "}
           <span className="text-[var(--accent)]">pilote autant qu&apos;il code</span>.
         </h1>
 

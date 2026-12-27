@@ -26,9 +26,9 @@ export const identite: Identite = {
   name: "Mouhamadou Diouf",
   alternateName: ["LeM"],
   url: SITE_URL,
-  jobTitle: "AI Product Builder · Développeur web et IA",
+  jobTitle: "Développeur web et IA",
   description:
-    "AI Product Builder à Dakar : je conçois et livre des produits web et IA — sites web et applications, tableaux de bord et automatisations IA pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
+    "Développeur web et IA à Dakar : je conçois et livre des produits web et IA — sites web et applications, tableaux de bord et automatisations IA pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
   email: "Mouhamadoud_Diouf@proton.me",
   // Photo carrée 600 px (public/). Google l’utilise pour le panneau de résultats.
   image: `${SITE_URL}/mouhamadou-diouf.jpg`,

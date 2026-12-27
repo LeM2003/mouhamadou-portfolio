@@ -21,11 +21,11 @@ const youngSerif = Young_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Mouhamadou Diouf — AI Product Builder · Développeur web et IA · Dakar",
+  title: "Mouhamadou Diouf — Développeur web et IA · Dakar",
   description:
-    "Mouhamadou Diouf, AI Product Builder à Dakar : je conçois et livre des produits web et IA — sites, applications, tableaux de bord, automatisations — pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
+    "Mouhamadou Diouf, Développeur web et IA à Dakar : je conçois et livre des produits web et IA — sites, applications, tableaux de bord, automatisations — pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
   openGraph: {
-    title: "Mouhamadou Diouf — AI Product Builder · Développeur web et IA · Dakar",
+    title: "Mouhamadou Diouf — Développeur web et IA · Dakar",
     description:
       "Sites web, applications, tableaux de bord et automatisations IA conçus depuis Dakar.",
     url: SITE_URL,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mouhamadou Diouf — AI Product Builder · Développeur web et IA · Dakar",
+    title: "Mouhamadou Diouf — Développeur web et IA · Dakar",
     description:
       "Sites web, applications, tableaux de bord et automatisations IA conçus depuis Dakar.",
   },

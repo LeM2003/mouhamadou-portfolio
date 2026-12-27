@@ -4,7 +4,7 @@ import { Nav } from "@/components/Nav";
 export const metadata: Metadata = {
   title: "Services — Mouhamadou Diouf",
   description:
-    "Landing pages, sites vitrine, MVP SaaS, analyse de données & Power BI, intégration IA — estimation personnalisée après étude de votre besoin. Mouhamadou Diouf, AI Product Builder à Dakar.",
+    "Landing pages, sites vitrine, MVP SaaS, analyse de données & Power BI, intégration IA — estimation personnalisée après étude de votre besoin. Mouhamadou Diouf, Développeur web et IA à Dakar.",
   alternates: { canonical: "/services" },
 };
 
@@ -99,7 +99,7 @@ const collaboration = {
   num: "06",
   title: "Régie / renfort d'équipe (remote)",
   client: "Équipes produit qui manquent de main-d'œuvre dev/product ponctuellement.",
-  need: "Je rejoins votre équipe comme dev / product builder, au jour ou à la semaine. Remote depuis Dakar, fuseau EU-friendly (GMT+0).",
+  need: "Je rejoins votre équipe comme développeur web et IA, au jour ou à la semaine. Remote depuis Dakar, fuseau EU-friendly (GMT+0).",
   deliverables: "Présence sur vos sprints, développement, coordination produit — selon votre organisation.",
   limits: "Une mission à la fois côté freelance ; les horaires s'alignent sur vos plages, pas sur du temps plein implicite.",
   feats: ["Dev + Product", "Remote", "EU-friendly"],
