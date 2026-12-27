@@ -99,7 +99,7 @@ export function CommandPalette() {
           >
             {/* Header avec input + hint clavier */}
             <div className="flex items-center gap-4 px-6 py-5 border-b border-[var(--hairline)]">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+              <span className="font-mono text-sm text-[var(--accent)]">
                 INTENT
               </span>
               <input
@@ -112,7 +112,7 @@ export function CommandPalette() {
                 autoComplete="off"
                 spellCheck={false}
               />
-              <kbd className="hidden sm:inline-block font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] px-2 py-1 border border-[var(--hairline)]">
+              <kbd className="hidden sm:inline-block font-mono text-sm text-[var(--muted)] px-2 py-1 border border-[var(--hairline)]">
                 ESC
               </kbd>
             </div>
@@ -120,7 +120,7 @@ export function CommandPalette() {
             {/* État vide : explication + suggestions */}
             {query.trim().length < 2 && (
               <div className="px-6 py-6">
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-4">
+                <div className="font-mono text-sm text-[var(--muted)] mb-4">
                   Comment ça marche
                 </div>
                 <p className="text-sm text-[var(--muted)] leading-relaxed mb-6 max-w-lg">
@@ -141,7 +141,7 @@ export function CommandPalette() {
                       key={s}
                       type="button"
                       onClick={() => setQuery(s)}
-                      className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)] hover:text-[var(--accent)] px-3 py-1.5 border border-[var(--hairline)] hover:border-[var(--accent)] transition-colors"
+                      className="font-mono text-sm text-[var(--muted)] hover:text-[var(--accent)] px-3 py-1.5 border border-[var(--hairline)] hover:border-[var(--accent)] transition-colors"
                     >
                       {s}
                     </button>
@@ -153,7 +153,7 @@ export function CommandPalette() {
             {/* Résultats : intents matchés */}
             {query.trim().length >= 2 && matchedIntents.length === 0 && (
               <div className="px-6 py-10 text-center">
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+                <div className="font-mono text-sm text-[var(--muted)] mb-2">
                   Aucun intent matché
                 </div>
                 <p className="text-sm text-[var(--muted)] italic">
@@ -182,7 +182,7 @@ export function CommandPalette() {
                     className="border-b border-[var(--hairline)] last:border-b-0 px-6 py-5"
                   >
                     {/* Catégorie + réponse contextuelle */}
-                    <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+                    <div className="font-mono text-sm text-[var(--accent)] mb-2">
                       {intent.category} · matched
                     </div>
                     <p className="text-sm text-[var(--foreground)] leading-relaxed mb-4">
@@ -209,14 +209,14 @@ export function CommandPalette() {
                             className="group flex items-center justify-between gap-4 text-left py-2 px-3 -mx-3 hover:bg-[var(--hairline)]/40 transition-colors"
                           >
                             <span className="flex items-center gap-3 min-w-0">
-                              <span className="font-mono text-[10px] text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                              <span className="font-mono text-sm text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0">
                                 →
                               </span>
                               <span className="font-[family-name:var(--font-display)] text-base md:text-lg group-hover:text-[var(--accent)] transition-colors truncate">
                                 {label}
                               </span>
                             </span>
-                            <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--muted)] shrink-0">
+                            <span className="font-mono text-sm text-[var(--muted)] shrink-0">
                               {action.kind}
                             </span>
                           </button>
@@ -230,7 +230,7 @@ export function CommandPalette() {
 
             {/* Footer : hints clavier */}
             <div className="flex items-center justify-between gap-4 px-6 py-3 border-t border-[var(--hairline)] bg-[var(--hairline)]/20">
-              <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+              <div className="flex items-center gap-4 font-mono text-sm text-[var(--muted)]">
                 <span>
                   <kbd className="text-[var(--foreground)]">Cmd+K</kbd> ouvrir
                 </span>
@@ -241,7 +241,7 @@ export function CommandPalette() {
                   <kbd className="text-[var(--foreground)]">Esc</kbd> fermer
                 </span>
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
+              <span className="font-mono text-sm text-[var(--accent)]">
                 Intent v1 · déterministe
               </span>
             </div>

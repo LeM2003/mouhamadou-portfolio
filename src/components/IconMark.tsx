@@ -3,7 +3,7 @@
  * Rendu par ImageResponse (next/og) : seul un sous-ensemble de CSS en flexbox
  * est supporté — pas de classes Tailwind ici.
  *
- * Couleurs = tokens du site (globals.css) : accent cobalt #2146E8, papier #F5F5F1.
+ * Couleurs = tokens du site (globals.css) : bleu-vert #055573, clair #EDF2F2.
  * Lisibilité vérifiée à 16 px : deux lettres épaisses, pas de détail fin.
  */
 export function IconMark({ size, radius }: { size: number; radius: number }) {
@@ -15,9 +15,9 @@ export function IconMark({ size, radius }: { size: number; radius: number }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#2146E8",
+        background: "#055573",
         borderRadius: radius,
-        color: "#F5F5F1",
+        color: "#EDF2F2",
         fontSize: Math.round(size * 0.56),
         fontWeight: 700,
         letterSpacing: Math.round(-size * 0.04),
@@ -25,7 +25,7 @@ export function IconMark({ size, radius }: { size: number; radius: number }) {
         // La police intégrée d'ImageResponse n'a pas de graisse grasse : on
         // épaissit le tracé par un contour de la même couleur, sinon « MD »
         // devient illisible à 16 px dans l'onglet.
-        WebkitTextStroke: `${Math.max(1, Math.round(size * 0.025))}px #F5F5F1`,
+        WebkitTextStroke: `${Math.max(1, Math.round(size * 0.025))}px #EDF2F2`,
       }}
     >
       MD

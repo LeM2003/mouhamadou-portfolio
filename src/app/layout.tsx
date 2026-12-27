@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { Instrument_Sans, Young_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/identite";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -8,20 +8,15 @@ import { PageTransition } from "@/components/PageTransition";
 import { Loader } from "@/components/Loader";
 import { CommandPalette } from "@/components/CommandPalette";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
+const youngSerif = Young_Serif({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -53,7 +48,7 @@ export default function RootLayout({
   return (
     <html 
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${instrument.variable} ${youngSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Loader />

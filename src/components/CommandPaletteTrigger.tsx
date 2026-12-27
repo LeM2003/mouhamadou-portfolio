@@ -7,11 +7,14 @@
  * Extrait en Client Component séparé pour que Nav.tsx puisse rester
  * Server Component (best practice Next.js App Router 16).
  */
-export function CommandPaletteTrigger() {
+const CLASSES =
+  "hidden md:flex min-h-11 items-center gap-2 font-mono text-sm text-[var(--muted)] hover:text-[var(--accent)] px-2 py-1 border border-[var(--hairline)] hover:border-[var(--accent)] transition-colors";
+
+export function CommandPaletteTrigger({ className = CLASSES }: { className?: string }) {
   return (
     <button
       type="button"
-      aria-label="Ouvrir la command palette (raccourci Cmd+K)"
+      aria-label="Chercher dans le site (raccourci Ctrl+K)"
       onClick={() => {
         const event = new KeyboardEvent("keydown", {
           key: "k",
@@ -20,10 +23,10 @@ export function CommandPaletteTrigger() {
         });
         window.dispatchEvent(event);
       }}
-      className="hidden md:flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)] hover:text-[var(--accent)] px-2 py-1 border border-[var(--hairline)] hover:border-[var(--accent)] transition-colors"
+      className={className}
     >
-      <span>Intent</span>
-      <kbd className="text-[9px] opacity-70">⌘K</kbd>
+      <span>Chercher</span>
+      <kbd>Ctrl K</kbd>
     </button>
   );
 }

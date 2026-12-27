@@ -30,7 +30,7 @@ export function TimeAwareStatus() {
   // Pendant SSR ou avant le premier render client → placeholder discret
   if (!now) {
     return (
-      <span className="font-mono text-xs uppercase tracking-[0.15em] text-[var(--muted)] opacity-40">
+      <span className="font-mono text-sm text-[var(--muted)] opacity-40">
         — · —
       </span>
     );
@@ -57,7 +57,7 @@ export function TimeAwareStatus() {
   const isAvailable = dakarHour >= 6 && dakarHour < 23;
 
   return (
-    <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-[var(--muted)]">
+    <div className="flex items-center gap-2 font-mono text-sm text-[var(--muted)]">
       {/* Dot status */}
       <span
         aria-hidden

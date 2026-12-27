@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
  *
  * Pattern Top 1 mondial :
  *  - Couvre le viewport avec un overlay couleur background (pas de flash blanc)
- *  - "MD" géant Fraunces italique terre cuite (signature visuelle)
+ *  - "MD" géant Young Serif bleu-vert (signature visuelle)
  *  - Animation : scale 0.9→1 + opacity 0→1 (apparition)
  *  - Hold 800ms puis fade out 0.6s (sort de la vue)
  *  - sessionStorage : ne s'affiche QU'UNE fois par session (UX recommandée 2026)
@@ -61,7 +61,7 @@ export function Loader() {
               duration: 0.9,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="font-[family-name:var(--font-display)] text-[12rem] md:text-[18rem] italic text-[var(--accent)] leading-none tracking-tighter select-none"
+            className="font-[family-name:var(--font-display)] text-[8rem] md:text-[18rem] text-[var(--accent)] leading-none tracking-tighter select-none"
           >
             MD
           </motion.div>

@@ -57,24 +57,24 @@ export default function NowPage() {
 
       {/* ── 01 — Hero Éditorial ───────────────────────────────── */}
       <section className="px-6 md:px-12 lg:px-20 pt-16 md:pt-24 pb-20 max-w-6xl mx-auto w-full">
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-10 flex items-center gap-3">
+        <div className="font-mono text-sm text-[var(--muted)] mb-10 flex items-center gap-3">
           <span>01</span>
           <span className="w-8 h-px bg-[var(--hairline)]" />
           <span>Maintenant</span>
         </div>
 
-        <div className="grid grid-cols-12 gap-8 md:gap-12 items-end">
+        <div className="grid grid-cols-12 gap-x-3 gap-y-8 sm:gap-x-8 md:gap-12 items-end">
           <div className="col-span-12 md:col-span-8">
-            <h1 className="font-[family-name:var(--font-display)] text-5xl md:text-7xl font-normal leading-none tracking-tight">
+            <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-7xl font-normal leading-none tracking-tight">
               Ce sur quoi je bosse{" "}
-              <span className="text-[var(--accent)] italic">actuellement</span>.
+              <span className="text-[var(--accent)]">actuellement</span>.
             </h1>
             <p className="mt-8 text-lg md:text-xl text-[var(--muted)] leading-relaxed max-w-2xl">
               Inspiré par le concept de Derek Sivers, cette page est une réponse à la question : 
               « Qu&apos;est-ce que tu fais en ce moment ? » Elle est mise à jour mensuellement.
             </p>
           </div>
-          <div className="col-span-12 md:col-span-4 flex md:justify-end text-right font-mono text-xs text-[var(--muted)]">
+          <div className="col-span-12 md:col-span-4 flex md:justify-end text-right font-mono text-sm text-[var(--muted)]">
             <div>
               <span className="text-[var(--foreground)] font-medium">Dernière mise à jour</span>
               <br />
@@ -86,9 +86,9 @@ export default function NowPage() {
 
       {/* ── 02 — Focus ─────────────────────────────────────────── */}
       <section className="px-6 md:px-12 lg:px-20 py-20 max-w-6xl mx-auto w-full border-t border-[var(--hairline)]">
-        <div className="grid grid-cols-12 gap-8">
+        <div className="grid grid-cols-12 gap-x-3 gap-y-8 sm:gap-x-8">
           <div className="col-span-12 md:col-span-4">
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-4">
+            <div className="font-mono text-sm text-[var(--muted)] mb-4">
               02 — Focus prioritaires
             </div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl max-w-xs leading-tight">
@@ -99,11 +99,11 @@ export default function NowPage() {
           <div className="col-span-12 md:col-span-8 space-y-12">
             {focuses.map((f) => (
               <div key={f.num} className="group grid grid-cols-12 gap-4 pb-8 border-b border-[var(--hairline)] last:border-b-0 last:pb-0">
-                <div className="col-span-2 font-[family-name:var(--font-display)] text-3xl text-[var(--accent)] italic">
+                <div className="col-span-2 font-[family-name:var(--font-display)] text-3xl text-[var(--accent)]">
                   {f.num}
                 </div>
                 <div className="col-span-10">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] mb-1">
+                  <div className="font-mono text-sm text-[var(--muted)] mb-1">
                     {f.category}
                   </div>
                   <h3 className="font-[family-name:var(--font-display)] text-2xl mb-3 group-hover:text-[var(--accent)] transition-colors">
@@ -121,9 +121,9 @@ export default function NowPage() {
 
       {/* ── 03 — Lectures & Ressources ────────────────────────── */}
       <section className="px-6 md:px-12 lg:px-20 py-20 max-w-6xl mx-auto w-full border-t border-[var(--hairline)]">
-        <div className="grid grid-cols-12 gap-8">
+        <div className="grid grid-cols-12 gap-x-3 gap-y-8 sm:gap-x-8">
           <div className="col-span-12 md:col-span-4">
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-4">
+            <div className="font-mono text-sm text-[var(--muted)] mb-4">
               03 — Bibliothèque
             </div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl max-w-xs leading-tight">
@@ -144,11 +144,11 @@ export default function NowPage() {
                   <div className="font-[family-name:var(--font-display)] text-xl group-hover:text-[var(--accent)] transition-colors">
                     {book.title}
                   </div>
-                  <div className="text-xs text-[var(--muted)] mt-1 font-mono">
+                  <div className="text-sm text-[var(--muted)] mt-1 font-mono">
                     Par {book.author}
                   </div>
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-[var(--hairline)] text-[var(--muted)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors">
+                <span className="font-mono text-sm px-2.5 py-1 border border-[var(--hairline)] text-[var(--muted)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)] transition-colors">
                   {book.status}
                 </span>
               </div>
@@ -161,25 +161,25 @@ export default function NowPage() {
       <footer className="px-6 md:px-12 lg:px-20 py-16 mt-auto border-t border-[var(--hairline)]">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+            <div className="font-mono text-sm text-[var(--muted)] mb-2">
               Basé à
             </div>
             <div>Dakar, Sénégal</div>
           </div>
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+            <div className="font-mono text-sm text-[var(--muted)] mb-2">
               Formation
             </div>
             <div>Master Data Science & IA · UMEF Dakar</div>
           </div>
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+            <div className="font-mono text-sm text-[var(--muted)] mb-2">
               Statut
             </div>
             <div>Freelance & collaboration long terme</div>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto mt-12 pt-8 border-t border-[var(--hairline)] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
+        <div className="max-w-6xl mx-auto mt-12 pt-8 border-t border-[var(--hairline)] flex items-center justify-between text-sm text-[var(--muted)] font-mono">
           <div>© {new Date().getFullYear()} Mouhamadou Diouf</div>
           <div>v2.0 — éditorial</div>
         </div>

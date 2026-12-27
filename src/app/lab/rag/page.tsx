@@ -83,7 +83,7 @@ export default function RagPlaygroundPage() {
 
       {/* ── HERO ── */}
       <section className="px-6 md:px-12 lg:px-20 pt-16 md:pt-24 pb-12 max-w-6xl mx-auto w-full">
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-8 flex items-center gap-3">
+        <div className="font-mono text-sm text-[var(--muted)] mb-8 flex items-center gap-3">
           <span>/lab/rag</span>
           <span className="w-8 h-px bg-[var(--hairline)]" />
           <span>RAG visuel · v1 déterministe</span>
@@ -91,7 +91,7 @@ export default function RagPlaygroundPage() {
 
         <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-6xl lg:text-7xl font-normal leading-[0.95] tracking-tight max-w-4xl">
           Le RAG n&apos;est pas magique.{" "}
-          <span className="text-[var(--accent)] italic">
+          <span className="text-[var(--accent)]">
             Voici exactement
           </span>{" "}
           ce qu&apos;il fait.
@@ -109,7 +109,7 @@ export default function RagPlaygroundPage() {
       <section className="px-6 md:px-12 lg:px-20 pb-8 max-w-6xl mx-auto w-full">
         <div className="border border-[var(--hairline)] focus-within:border-[var(--accent)] transition-colors p-1">
           <div className="flex items-center gap-3 px-4 md:px-6">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)] shrink-0">
+            <span className="font-mono text-sm text-[var(--accent)] shrink-0">
               QUERY
             </span>
             <input
@@ -117,7 +117,7 @@ export default function RagPlaygroundPage() {
               value={query}
               onChange={(e) => handleRun(e.target.value)}
               placeholder="ex. plateforme de formation supabase rls..."
-              className="flex-1 bg-transparent outline-none font-[family-name:var(--font-display)] text-xl md:text-2xl py-5 placeholder:text-[var(--muted)] placeholder:italic text-[var(--foreground)]"
+              className="flex-1 min-w-0 bg-transparent outline-none font-[family-name:var(--font-display)] text-xl md:text-2xl py-5 placeholder:text-[var(--muted)] placeholder:italic text-[var(--foreground)]"
               autoComplete="off"
               spellCheck={false}
             />
@@ -126,7 +126,7 @@ export default function RagPlaygroundPage() {
 
         {/* Exemples cliquables */}
         <div className="mt-4 flex flex-wrap gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)] py-1.5 mr-2">
+          <span className="font-mono text-sm text-[var(--muted)] py-1.5 mr-2">
             essaie:
           </span>
           {[
@@ -140,7 +140,7 @@ export default function RagPlaygroundPage() {
               key={s}
               type="button"
               onClick={() => handleRun(s)}
-              className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)] hover:text-[var(--accent)] px-3 py-1.5 border border-[var(--hairline)] hover:border-[var(--accent)] transition-colors"
+              className="font-mono text-sm text-[var(--muted)] hover:text-[var(--accent)] px-3 py-1.5 border border-[var(--hairline)] hover:border-[var(--accent)] transition-colors"
             >
               {s}
             </button>
@@ -151,14 +151,14 @@ export default function RagPlaygroundPage() {
       {/* ── STAGE 1 : CHUNKING ── */}
       <ScrollReveal>
         <section className="px-6 md:px-12 lg:px-20 py-16 max-w-6xl mx-auto w-full border-t border-[var(--hairline)]">
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-6 flex items-center gap-3">
+          <div className="font-mono text-sm text-[var(--muted)] mb-6 flex items-center gap-3">
             <span>01</span>
             <span className="w-8 h-px bg-[var(--hairline)]" />
             <span>Chunking</span>
           </div>
           <h2 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl mb-6">
             Ta query est{" "}
-            <span className="text-[var(--accent)] italic">décomposée</span> en
+            <span className="text-[var(--accent)]">décomposée</span> en
             tokens.
           </h2>
 
@@ -195,17 +195,17 @@ export default function RagPlaygroundPage() {
       {/* ── STAGE 2 : EMBEDDING (projection 2D) ── */}
       <ScrollReveal>
         <section className="px-6 md:px-12 lg:px-20 py-16 max-w-6xl mx-auto w-full border-t border-[var(--hairline)]">
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-6 flex items-center gap-3">
+          <div className="font-mono text-sm text-[var(--muted)] mb-6 flex items-center gap-3">
             <span>02</span>
             <span className="w-8 h-px bg-[var(--hairline)]" />
             <span>Embedding · projection 2D</span>
           </div>
           <h2 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl mb-4">
             Chaque chunk devient un{" "}
-            <span className="text-[var(--accent)] italic">point</span> dans
+            <span className="text-[var(--accent)]">point</span> dans
             l&apos;espace sémantique.
           </h2>
-          <p className="font-mono text-xs text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
+          <p className="font-mono text-sm text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
             En vrai, c&apos;est R<sup>1536</sup> (OpenAI) ou R<sup>768</sup>{" "}
             (sentence-transformers). On projette ici en R<sup>2</sup> pour
             que ton cerveau humain capte. L&apos;étoile = ta query.
@@ -383,14 +383,14 @@ export default function RagPlaygroundPage() {
       {/* ── STAGE 3 : RETRIEVAL ── */}
       <ScrollReveal>
         <section className="px-6 md:px-12 lg:px-20 py-16 max-w-6xl mx-auto w-full border-t border-[var(--hairline)]">
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-6 flex items-center gap-3">
+          <div className="font-mono text-sm text-[var(--muted)] mb-6 flex items-center gap-3">
             <span>03</span>
             <span className="w-8 h-px bg-[var(--hairline)]" />
             <span>Retrieval · k-nearest neighbors</span>
           </div>
           <h2 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl mb-8">
             Les{" "}
-            <span className="text-[var(--accent)] italic">3 chunks</span> les
+            <span className="text-[var(--accent)]">3 chunks</span> les
             plus proches de ta query.
           </h2>
 
@@ -411,19 +411,19 @@ export default function RagPlaygroundPage() {
                     transition={{ duration: 0.3, delay: i * 0.08 }}
                     className="grid grid-cols-12 gap-4 py-4 border-b border-[var(--hairline)]"
                   >
-                    <div className="col-span-2 md:col-span-1 font-[family-name:var(--font-display)] text-3xl md:text-4xl text-[var(--accent)] italic leading-none">
+                    <div className="col-span-2 md:col-span-1 font-[family-name:var(--font-display)] text-3xl md:text-4xl text-[var(--accent)] leading-none">
                       {String(i + 1).padStart(2, "0")}
                     </div>
                     <div className="col-span-10 md:col-span-8">
                       <div className="text-sm md:text-base text-[var(--foreground)] leading-relaxed mb-2">
                         {r.text}
                       </div>
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                      <div className="font-mono text-sm text-[var(--muted)]">
                         ↳ {r.source}
                       </div>
                     </div>
                     <div className="col-span-12 md:col-span-3 flex md:justify-end items-start">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                      <div className="font-mono text-sm text-[var(--muted)]">
                         distance{" "}
                         <span className="text-[var(--accent)]">
                           {r.dist.toFixed(2)}
@@ -441,16 +441,16 @@ export default function RagPlaygroundPage() {
       {/* ── STAGE 4 : GÉNÉRATION (vrai LLM, ancré sur le retrieval) ── */}
       <ScrollReveal>
         <section className="px-6 md:px-12 lg:px-20 py-16 max-w-6xl mx-auto w-full border-t border-[var(--hairline)]">
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-6 flex items-center gap-3">
+          <div className="font-mono text-sm text-[var(--muted)] mb-6 flex items-center gap-3">
             <span>04</span>
             <span className="w-8 h-px bg-[var(--hairline)]" />
             <span>Génération · réponse ancrée</span>
           </div>
           <h2 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl mb-6">
             La seule étape qui a besoin d&apos;un{" "}
-            <span className="text-[var(--accent)] italic">vrai LLM</span>.
+            <span className="text-[var(--accent)]">vrai LLM</span>.
           </h2>
-          <p className="font-mono text-xs text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
+          <p className="font-mono text-sm text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
             Le retrieval ci-dessus reste 100% déterministe (c&apos;est le
             point pédagogique). Ce bouton envoie les {retrieved.length || 3}{" "}
             chunks récupérés à un modèle Groq, avec ordre strict : répondre
@@ -469,7 +469,7 @@ export default function RagPlaygroundPage() {
                 type="button"
                 onClick={handleGenerate}
                 disabled={answerState.status === "loading"}
-                className="font-mono text-xs uppercase tracking-[0.15em] px-5 py-3 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--background)] transition-colors disabled:opacity-40"
+                className="font-mono text-sm px-5 py-3 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--background)] transition-colors disabled:opacity-40"
               >
                 {answerState.status === "loading"
                   ? "Génération…"
@@ -483,7 +483,7 @@ export default function RagPlaygroundPage() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mt-6 font-mono text-xs text-[var(--muted)] italic max-w-xl"
+                    className="mt-6 font-mono text-sm text-[var(--muted)] italic max-w-xl"
                   >
                     ↳ {answerState.message}
                   </motion.p>
@@ -500,7 +500,7 @@ export default function RagPlaygroundPage() {
                     <p className="text-base md:text-lg text-[var(--foreground)] leading-relaxed">
                       {answerState.answer}
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm text-[var(--muted)]">
                       {answerState.sources.map((s) => (
                         <span key={s.ref}>
                           [{s.ref}] {s.source}
@@ -535,7 +535,7 @@ export default function RagPlaygroundPage() {
       </section>
 
       <footer className="px-6 md:px-12 lg:px-20 py-12 mt-auto border-t border-[var(--hairline)]">
-        <div className="max-w-6xl mx-auto flex items-center justify-between text-xs text-[var(--muted)] font-mono">
+        <div className="max-w-6xl mx-auto flex items-center justify-between text-sm text-[var(--muted)] font-mono">
           <div>© {new Date().getFullYear()} Mouhamadou Diouf</div>
           <div>/lab/rag · retrieval déterministe + génération Groq</div>
         </div>

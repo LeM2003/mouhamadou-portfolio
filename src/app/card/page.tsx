@@ -110,13 +110,13 @@ export default function CardPage() {
         {/* Status banner vivant — signature Top 1 mondial */}
         <CardStatusBanner />
 
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-10 flex items-center gap-3">
+        <div className="font-mono text-sm text-[var(--muted)] mb-10 flex items-center gap-3">
           <span>01</span>
           <span className="w-8 h-px bg-[var(--hairline)]" />
           <span>Carte de visite</span>
         </div>
 
-        <div className="grid grid-cols-12 gap-8 md:gap-12 items-end">
+        <div className="grid grid-cols-12 gap-x-3 gap-y-8 sm:gap-x-8 md:gap-12 items-end">
           {/* Identité — colonne gauche */}
           <div className="col-span-12 md:col-span-8">
             <div className="mb-6">
@@ -125,7 +125,7 @@ export default function CardPage() {
             <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-5xl lg:text-6xl font-normal leading-tight tracking-tight">
               {CONTACT.fullName}
             </h1>
-            <div className="mt-3 font-mono text-sm uppercase tracking-[0.2em] text-[var(--muted)]">
+            <div className="mt-3 font-mono text-sm text-[var(--muted)]">
               {CONTACT.title} · {CONTACT.location} 🇸🇳
             </div>
             <p className="mt-6 text-base md:text-lg text-[var(--muted)] leading-relaxed max-w-2xl">
@@ -140,9 +140,9 @@ export default function CardPage() {
                 href={CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-3 text-base font-medium border-b border-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors pb-1"
+                className="group inline-flex min-h-11 items-center gap-3 text-base font-medium border-b border-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors pb-1"
               >
-                <span className="font-mono text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors">
+                <span className="font-mono text-sm text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors">
                   →
                 </span>
                 <span>Discuter sur WhatsApp</span>
@@ -161,14 +161,14 @@ export default function CardPage() {
       <section className="px-6 md:px-12 lg:px-20 py-24 max-w-6xl mx-auto w-full">
         <div className="flex items-end justify-between mb-12 pb-4 border-b border-[var(--hairline)]">
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+            <div className="font-mono text-sm text-[var(--muted)] mb-2">
               02 — Channels
             </div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl">
               Où me joindre.
             </h2>
           </div>
-          <div className="font-mono text-xs text-[var(--muted)]">
+          <div className="font-mono text-sm text-[var(--muted)]">
             {channels.length.toString().padStart(2, "0")} canaux
           </div>
         </div>
@@ -180,12 +180,12 @@ export default function CardPage() {
               href={c.href}
               target="_blank"
               rel="noreferrer"
-              className="group grid grid-cols-12 gap-6 py-7 border-b border-[var(--hairline)] hover:border-[var(--accent)] transition-colors"
+              className="group grid grid-cols-12 gap-x-3 gap-y-6 sm:gap-x-6 py-7 border-b border-[var(--hairline)] hover:border-[var(--accent)] transition-colors"
             >
-              <div className="col-span-12 md:col-span-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors self-center">
+              <div className="col-span-12 md:col-span-3 font-mono text-sm text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors self-center">
                 {c.label}
               </div>
-              <div className="col-span-12 md:col-span-5 font-[family-name:var(--font-display)] text-xl md:text-2xl group-hover:text-[var(--accent)] transition-colors">
+              <div className="col-span-12 md:col-span-5 font-[family-name:var(--font-display)] text-xl md:text-2xl [overflow-wrap:anywhere] group-hover:text-[var(--accent)] transition-colors">
                 {c.value}
               </div>
               <div className="col-span-12 md:col-span-4 text-sm text-[var(--muted)] italic self-center">
@@ -202,7 +202,7 @@ export default function CardPage() {
       <section className="px-6 md:px-12 lg:px-20 py-24 max-w-6xl mx-auto w-full border-t border-[var(--hairline)]">
         <div className="flex items-end justify-between mb-12">
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+            <div className="font-mono text-sm text-[var(--muted)] mb-2">
               03 — Currently building
             </div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl">
@@ -210,9 +210,9 @@ export default function CardPage() {
             </h2>
           </div>
           <Link
-            href="/#projects"
+            href="/#projets"
             data-cursor-text="Voir tous les projets"
-            className="hidden md:inline-block font-mono text-xs uppercase tracking-[0.15em] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+            className="hidden md:inline-flex min-h-11 items-center font-mono text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
           >
             Tous →
           </Link>
@@ -230,10 +230,10 @@ export default function CardPage() {
                 className="group flex flex-col gap-3 p-6 border border-[var(--hairline)] hover:border-[var(--accent)] transition-colors"
               >
                 <div className="flex items-baseline justify-between">
-                  <span className="font-[family-name:var(--font-display)] text-3xl md:text-4xl italic text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors leading-none">
+                  <span className="font-[family-name:var(--font-display)] text-3xl md:text-4xl text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors leading-none">
                     {p.num}
                   </span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">
+                  <span className="font-mono text-sm text-[var(--muted)]">
                     {p.status === "production" ? "● en prod" : "○ actif"}
                   </span>
                 </div>
@@ -241,7 +241,7 @@ export default function CardPage() {
                   <h3 className="font-[family-name:var(--font-display)] text-xl md:text-2xl mb-1 group-hover:text-[var(--accent)] transition-colors leading-tight">
                     {p.name}
                   </h3>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                  <p className="font-mono text-sm text-[var(--muted)]">
                     {p.tag} · {p.year}
                   </p>
                 </div>
@@ -255,12 +255,12 @@ export default function CardPage() {
 
       {/* ── 04 — Disponible pour ──────────────────────────────── */}
       <section className="px-6 md:px-12 lg:px-20 py-24 max-w-6xl mx-auto w-full border-t border-[var(--hairline)]">
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-6">
+        <div className="font-mono text-sm text-[var(--muted)] mb-6">
           04 — Disponible pour
         </div>
         <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-5xl mb-12 max-w-3xl">
           Ce sur quoi on peut{" "}
-          <span className="text-[var(--accent)] italic">travailler</span>{" "}
+          <span className="text-[var(--accent)]">travailler</span>{" "}
           ensemble.
         </h2>
 
@@ -270,7 +270,7 @@ export default function CardPage() {
               key={item.num}
               className="border-t border-[var(--hairline)] pt-6"
             >
-              <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-3">
+              <div className="font-mono text-sm text-[var(--muted)] mb-3">
                 {item.num}
               </div>
               <h3 className="font-[family-name:var(--font-display)] text-xl md:text-2xl mb-3 leading-tight">
@@ -288,25 +288,25 @@ export default function CardPage() {
       <footer className="px-6 md:px-12 lg:px-20 py-16 mt-auto border-t border-[var(--hairline)]">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+            <div className="font-mono text-sm text-[var(--muted)] mb-2">
               Basé à
             </div>
             <div>Dakar, Sénégal</div>
           </div>
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+            <div className="font-mono text-sm text-[var(--muted)] mb-2">
               Formation
             </div>
             <div>Master Data Science & IA · UMEF Dakar</div>
           </div>
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-2">
+            <div className="font-mono text-sm text-[var(--muted)] mb-2">
               Statut
             </div>
             <div>Freelance & collaboration long terme</div>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto mt-12 pt-8 border-t border-[var(--hairline)] flex items-center justify-between text-xs text-[var(--muted)] font-mono">
+        <div className="max-w-6xl mx-auto mt-12 pt-8 border-t border-[var(--hairline)] flex items-center justify-between text-sm text-[var(--muted)] font-mono">
           <div>© {new Date().getFullYear()} Mouhamadou Diouf</div>
           <div>v2.0 — éditorial</div>
         </div>
