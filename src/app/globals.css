@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f5f1;
-  --foreground: #151719;
-  --accent: #2146e8;
-  --accent-soft: #c9d4fb;
-  --indigo: #2146e8;
-  --muted: #5f6460;
-  --border: #ced1ce;
-  --hairline: #ced1ce;
+  --background: #edf2f2;
+  --foreground: #0b2028;
+  --accent: #055573;
+  --accent-soft: #6f9fb0;
+  --indigo: #055573;
+  --muted: #435a63;
+  --border: #b9c9cc;
+  --hairline: #b9c9cc;
 }
 
 @theme inline {
@@ -20,28 +20,31 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-hairline: var(--hairline);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-instrument);
+  /* une seule police de texte : les petites étiquettes la suivent aussi */
+  --font-mono: var(--font-instrument);
   --font-display: var(--font-display);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #111315;
-    --foreground: #f5f5f1;
-    --accent: #8ca5ff;
-    --accent-soft: #2a3150;
-    --indigo: #8ca5ff;
-    --muted: #9aa0a3;
-    --border: #383d40;
-    --hairline: #383d40;
+    --background: #0a1c24;
+    --foreground: #edf2f2;
+    --accent: #8fcbe0;
+    --accent-soft: #2f6f86;
+    --indigo: #8fcbe0;
+    --muted: #a9bcc3;
+    --border: #2b4550;
+    --hairline: #2b4550;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-instrument), system-ui, -apple-system, sans-serif;
+  /* Young Serif n'a pas d'italique : pas de faux penché */
+  font-synthesis-style: none;
 }
 
 ::selection {
@@ -69,6 +72,12 @@ body.custom-cursor-on textarea,
 body.custom-cursor-on select,
 body.custom-cursor-on label {
   cursor: none;
+}
+
+/* Une fenêtre agrandie passe au-dessus du curseur dessiné : on rend le vrai. */
+body.custom-cursor-on dialog,
+body.custom-cursor-on dialog button {
+  cursor: auto;
 }
 
 /* Re-active le curseur dans les iframes éventuelles (YouTube, etc.) */
@@ -100,9 +109,19 @@ body.custom-cursor-on iframe {
     margin: 1.6cm;
   }
 
+  /* papier blanc, encre foncée, même si l'appareil est en mode sombre */
+  :root {
+    --background: #ffffff;
+    --foreground: #0b2028;
+    --accent: #055573;
+    --muted: #435a63;
+    --border: #b9c9cc;
+    --hairline: #b9c9cc;
+  }
+
   body {
-    background: #111315 !important;
-    color: #f5f5f1 !important;
+    background: #ffffff !important;
+    color: #0b2028 !important;
   }
 
   .scroll-reveal {

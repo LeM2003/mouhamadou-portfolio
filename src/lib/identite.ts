@@ -10,6 +10,9 @@ import type { Identite } from "./seo-identite";
  */
 export const SITE_URL = "https://mouhamadou-portfolio.vercel.app";
 
+/** Profil Diouf Builds : lien visible, vidéos de l'accueil et `sameAs` partent d'ici. */
+export const TIKTOK = "https://www.tiktok.com/@mouha.m.10";
+
 /**
  * Pourquoi c'est important : sur « Mouhamadou Diouf », Google mélange
  * plusieurs homonymes. `sameAs` lui dit quels profils sont les MIENS, et
@@ -23,15 +26,16 @@ export const identite: Identite = {
   name: "Mouhamadou Diouf",
   alternateName: ["LeM"],
   url: SITE_URL,
-  jobTitle: "AI Product Builder · Product Owner",
+  jobTitle: "AI Product Builder · Développeur web et IA",
   description:
-    "AI Product Builder à Dakar : je conçois et livre des produits web et IA — sites web et applications, tableaux de bord et automatisations IA pour entrepreneurs et PME. Product Owner chez Auryntix, créateur de Liggeyo Campus (Liggeyo Groupe).",
+    "AI Product Builder à Dakar : je conçois et livre des produits web et IA — sites web et applications, tableaux de bord et automatisations IA pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
   email: "Mouhamadoud_Diouf@proton.me",
   // Photo carrée 600 px (public/). Google l’utilise pour le panneau de résultats.
   image: `${SITE_URL}/mouhamadou-diouf.jpg`,
   sameAs: [
     "https://www.linkedin.com/in/mouhamadoudiouf/",
     "https://github.com/LeM2003",
+    TIKTOK,
     // URL de production publique — l'alias *-lem2003s-projects.vercel.app
     // est derrière la protection Vercel (redirige vers la page de connexion).
     "https://mouhamadou-cv.vercel.app",
@@ -51,7 +55,6 @@ export const identite: Identite = {
     "Data Science",
     "RAG",
     "Automatisation IA",
-    "Product Ownership",
   ],
   address: { locality: "Dakar", country: "SN" },
 };

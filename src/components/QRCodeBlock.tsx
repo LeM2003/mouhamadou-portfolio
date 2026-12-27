@@ -18,7 +18,7 @@ export function QRCodeBlock({ value, size = 180 }: Props) {
         level="M"
         marginSize={0}
       />
-      <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--muted)]">
+      <div className="font-mono text-sm text-[var(--muted)]">
         Scan to save
       </div>
     </div>

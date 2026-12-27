@@ -32,9 +32,9 @@ export function SaveContactButton({
     <button
       type="button"
       onClick={handleSave}
-      className="group inline-flex items-center gap-3 text-base font-medium border-b border-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors pb-1"
+      className="group inline-flex min-h-11 items-center gap-3 text-base font-medium border-b border-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors pb-1"
     >
-      <span className="font-mono text-xs text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors">
+      <span className="font-mono text-sm text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors">
         {saved ? "✓" : "↓"}
       </span>
       <span>

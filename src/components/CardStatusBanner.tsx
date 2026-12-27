@@ -46,7 +46,7 @@ export function CardStatusBanner() {
   }, []);
 
   return (
-    <div className="font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-12 flex items-center gap-3 flex-wrap">
+    <div className="font-mono text-sm text-[var(--muted)] mb-12 flex items-center gap-3 flex-wrap">
       <span className="flex items-center gap-2">
         <motion.span
           aria-hidden

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { Instrument_Sans, Young_Serif } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/identite";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -8,29 +8,24 @@ import { PageTransition } from "@/components/PageTransition";
 import { Loader } from "@/components/Loader";
 import { CommandPalette } from "@/components/CommandPalette";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
+const youngSerif = Young_Serif({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Mouhamadou Diouf — AI Product Builder · Product Owner · Dakar",
+  title: "Mouhamadou Diouf — AI Product Builder · Développeur web et IA · Dakar",
   description:
-    "Mouhamadou Diouf, AI Product Builder à Dakar : je conçois et livre des produits web et IA — sites, applications, tableaux de bord, automatisations — pour entrepreneurs et PME. Product Owner chez Auryntix, créateur de Liggeyo Campus (Liggeyo Groupe).",
+    "Mouhamadou Diouf, AI Product Builder à Dakar : je conçois et livre des produits web et IA — sites, applications, tableaux de bord, automatisations — pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
   openGraph: {
-    title: "Mouhamadou Diouf — AI Product Builder · Product Owner · Dakar",
+    title: "Mouhamadou Diouf — AI Product Builder · Développeur web et IA · Dakar",
     description:
       "Sites web, applications, tableaux de bord et automatisations IA conçus depuis Dakar.",
     url: SITE_URL,
@@ -40,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mouhamadou Diouf — AI Product Builder · Product Owner · Dakar",
+    title: "Mouhamadou Diouf — AI Product Builder · Développeur web et IA · Dakar",
     description:
       "Sites web, applications, tableaux de bord et automatisations IA conçus depuis Dakar.",
   },
@@ -53,7 +48,7 @@ export default function RootLayout({
   return (
     <html 
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${instrument.variable} ${youngSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Loader />

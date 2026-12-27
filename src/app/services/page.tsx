@@ -123,24 +123,24 @@ export default function ServicesPage() {
       <section className="px-6 md:px-12 lg:px-20 pt-16 md:pt-24 pb-16 max-w-6xl mx-auto w-full relative overflow-hidden">
         <div
           aria-hidden
-          className="absolute -top-10 right-0 font-[family-name:var(--font-display)] italic text-[16rem] md:text-[22rem] leading-[0.78] text-[var(--accent)] opacity-[0.06] pointer-events-none -tracking-[0.04em] select-none"
+          className="absolute -top-10 right-0 font-[family-name:var(--font-display)] text-[16rem] md:text-[22rem] leading-[0.78] text-[var(--accent)] opacity-[0.06] pointer-events-none -tracking-[0.04em] select-none"
         >
           02
         </div>
 
-        <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)] border border-[var(--accent)] px-3 py-1.5 mb-7">
+        <div className="inline-flex items-center gap-2 font-mono text-sm text-[var(--accent)] border border-[var(--accent)] px-3 py-1.5 mb-7">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
           Disponible · missions freelance
         </div>
 
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] mb-4 flex items-center gap-3">
+        <div className="font-mono text-sm text-[var(--muted)] mb-4 flex items-center gap-3">
           <span>02</span>
           <span className="w-8 h-px bg-[var(--hairline)]" />
           <span>Services</span>
         </div>
 
         <h1 className="font-[family-name:var(--font-display)] text-5xl md:text-7xl font-normal leading-[0.95] tracking-tight max-w-3xl">
-          Ce que je construis. <span className="italic text-[var(--accent)]">Pour qui, pourquoi, comment.</span>
+          Ce que je construis. <span className="text-[var(--accent)]">Pour qui, pourquoi, comment.</span>
         </h1>
         <p className="mt-7 max-w-xl text-lg md:text-xl text-[var(--muted)] leading-relaxed">
           Du site qui convertit au SaaS avec l&apos;IA intégrée dès l&apos;architecture. Chaque offre
@@ -155,14 +155,14 @@ export default function ServicesPage() {
           <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl">
             Ce que je construis pour vous.
           </h2>
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] hidden md:block">
+          <div className="font-mono text-sm text-[var(--muted)] hidden md:block">
             6 offres · 3 familles
           </div>
         </div>
 
         {families.map((family) => (
           <div key={family.id} className="mb-14 last:mb-0">
-            <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+            <div className="mb-2 font-mono text-sm text-[var(--accent)]">
               {family.label}
             </div>
             <p className="text-sm text-[var(--muted)] mb-6 max-w-xl">{family.blurb}</p>
@@ -172,7 +172,7 @@ export default function ServicesPage() {
                   key={offer.num}
                   className="grid grid-cols-1 md:grid-cols-[64px_1fr_230px] gap-4 md:gap-7 py-8 border-b border-[var(--hairline)] last:border-b-0 items-start"
                 >
-                  <div className="font-[family-name:var(--font-display)] italic text-3xl md:text-4xl text-[var(--accent-soft)] leading-none">
+                  <div className="font-[family-name:var(--font-display)] text-3xl md:text-4xl text-[var(--accent-soft)] leading-none">
                     {offer.num}
                   </div>
                   <div>
@@ -180,12 +180,12 @@ export default function ServicesPage() {
                       {offer.title}
                     </h3>
                     <dl className="text-sm text-[var(--muted)] leading-relaxed max-w-xl space-y-1.5">
-                      <div><dt className="inline font-mono text-[10px] uppercase tracking-wide text-[var(--foreground)]">Pour qui — </dt><dd className="inline">{offer.client}</dd></div>
-                      <div><dt className="inline font-mono text-[10px] uppercase tracking-wide text-[var(--foreground)]">Besoin — </dt><dd className="inline">{offer.need}</dd></div>
-                      <div><dt className="inline font-mono text-[10px] uppercase tracking-wide text-[var(--foreground)]">Livrables — </dt><dd className="inline">{offer.deliverables}</dd></div>
+                      <div><dt className="inline font-mono text-sm text-[var(--foreground)]">Pour qui — </dt><dd className="inline">{offer.client}</dd></div>
+                      <div><dt className="inline font-mono text-sm text-[var(--foreground)]">Besoin — </dt><dd className="inline">{offer.need}</dd></div>
+                      <div><dt className="inline font-mono text-sm text-[var(--foreground)]">Livrables — </dt><dd className="inline">{offer.deliverables}</dd></div>
                     </dl>
                     <details className="group mt-2 max-w-xl">
-                      <summary className="cursor-pointer list-none font-mono text-[10px] uppercase tracking-wider text-[var(--accent)] hover:opacity-80 [&::-webkit-details-marker]:hidden">
+                      <summary className="cursor-pointer list-none font-mono text-sm text-[var(--accent)] hover:opacity-80 [&::-webkit-details-marker]:hidden">
                         Périmètre & limites ▸
                       </summary>
                       <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">{offer.limits}</p>
@@ -194,7 +194,7 @@ export default function ServicesPage() {
                       {offer.feats.map((f) => (
                         <span
                           key={f}
-                          className="font-mono text-[10px] uppercase tracking-wide text-[var(--muted)] border border-[var(--hairline)] px-2 py-1"
+                          className="font-mono text-sm text-[var(--muted)] border border-[var(--hairline)] px-2 py-1"
                         >
                           {f}
                         </span>
@@ -203,7 +203,7 @@ export default function ServicesPage() {
                     {offer.project && (
                       <a
                         href={offer.project.href}
-                        className="inline-block mt-3 font-mono text-[11px] uppercase tracking-wide text-[var(--accent)] border-b border-[var(--accent)]"
+                        className="flex w-fit min-h-11 items-center mt-1 font-bold underline underline-offset-4"
                       >
                         Exemple réel : {offer.project.name} →
                       </a>
@@ -213,12 +213,12 @@ export default function ServicesPage() {
                     <div className="font-[family-name:var(--font-display)] text-xl md:text-2xl leading-tight">
                       Sur devis, après étude de votre besoin
                     </div>
-                    <span className="mt-2.5 inline-block font-mono text-[10px] uppercase tracking-wide text-[var(--accent)] border border-[var(--accent)] px-2.5 py-1">
+                    <span className="mt-2.5 inline-block font-mono text-sm text-[var(--accent)] border border-[var(--accent)] px-2.5 py-1">
                       {offer.delay} indicatif
                     </span>
                     <a
                       href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Estimation — " + offer.title)}&body=${encodeURIComponent("Bonjour Mouhamadou,\n\nJe souhaite une estimation pour : " + offer.title + ".\n\nMon besoin : \nDélai souhaité : \nBudget indicatif (facultatif) : \n\nMerci !")}`}
-                      className="block mt-4 font-mono text-[11px] uppercase tracking-wide text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+                      className="inline-flex min-h-11 items-center mt-2 font-bold underline underline-offset-4 text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
                     >
                       Demander une estimation →
                     </a>
@@ -231,14 +231,14 @@ export default function ServicesPage() {
 
         {/* Bloc distinct — régie */}
         <div className="mb-14 last:mb-0">
-          <div className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+          <div className="mb-2 font-mono text-sm text-[var(--accent)]">
             Collaboration
           </div>
           <p className="text-sm text-[var(--muted)] mb-6 max-w-xl">
             Pas un produit livré : une présence dans votre équipe.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-[64px_1fr_230px] gap-4 md:gap-7 py-8 border-b border-[var(--hairline)] last:border-b-0 items-start">
-            <div className="font-[family-name:var(--font-display)] italic text-3xl md:text-4xl text-[var(--accent-soft)] leading-none">
+            <div className="font-[family-name:var(--font-display)] text-3xl md:text-4xl text-[var(--accent-soft)] leading-none">
               {collaboration.num}
             </div>
             <div>
@@ -246,12 +246,12 @@ export default function ServicesPage() {
                 {collaboration.title}
               </h3>
               <dl className="text-sm text-[var(--muted)] leading-relaxed max-w-xl space-y-1.5">
-                <div><dt className="inline font-mono text-[10px] uppercase tracking-wide text-[var(--foreground)]">Pour qui — </dt><dd className="inline">{collaboration.client}</dd></div>
-                <div><dt className="inline font-mono text-[10px] uppercase tracking-wide text-[var(--foreground)]">Besoin — </dt><dd className="inline">{collaboration.need}</dd></div>
-                <div><dt className="inline font-mono text-[10px] uppercase tracking-wide text-[var(--foreground)]">Livrables — </dt><dd className="inline">{collaboration.deliverables}</dd></div>
+                <div><dt className="inline font-mono text-sm text-[var(--foreground)]">Pour qui — </dt><dd className="inline">{collaboration.client}</dd></div>
+                <div><dt className="inline font-mono text-sm text-[var(--foreground)]">Besoin — </dt><dd className="inline">{collaboration.need}</dd></div>
+                <div><dt className="inline font-mono text-sm text-[var(--foreground)]">Livrables — </dt><dd className="inline">{collaboration.deliverables}</dd></div>
               </dl>
               <details className="group mt-2 max-w-xl">
-                <summary className="cursor-pointer list-none font-mono text-[10px] uppercase tracking-wider text-[var(--accent)] hover:opacity-80 [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none font-mono text-sm text-[var(--accent)] hover:opacity-80 [&::-webkit-details-marker]:hidden">
                   Périmètre & limites ▸
                 </summary>
                 <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">{collaboration.limits}</p>
@@ -260,7 +260,7 @@ export default function ServicesPage() {
                 {collaboration.feats.map((f) => (
                   <span
                     key={f}
-                    className="font-mono text-[10px] uppercase tracking-wide text-[var(--muted)] border border-[var(--hairline)] px-2 py-1"
+                    className="font-mono text-sm text-[var(--muted)] border border-[var(--hairline)] px-2 py-1"
                   >
                     {f}
                   </span>
@@ -271,12 +271,12 @@ export default function ServicesPage() {
               <div className="font-[family-name:var(--font-display)] text-xl md:text-2xl leading-tight">
                 Sur devis, après étude de votre besoin
               </div>
-              <span className="mt-2.5 inline-block font-mono text-[10px] uppercase tracking-wide text-[var(--accent)] border border-[var(--accent)] px-2.5 py-1">
+              <span className="mt-2.5 inline-block font-mono text-sm text-[var(--accent)] border border-[var(--accent)] px-2.5 py-1">
                 {collaboration.delay}
               </span>
               <a
                 href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Estimation — " + collaboration.title)}&body=${encodeURIComponent("Bonjour Mouhamadou,\n\nJe souhaite une estimation pour : " + collaboration.title + ".\n\nMon besoin : \nDélai souhaité : \nBudget indicatif (facultatif) : \n\nMerci !")}`}
-                className="block mt-4 font-mono text-[11px] uppercase tracking-wide text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+                className="inline-flex min-h-11 items-center mt-2 font-bold underline underline-offset-4 text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
               >
                 Demander une estimation →
               </a>
@@ -291,7 +291,7 @@ export default function ServicesPage() {
           <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl">
             Comment on travaille.
           </h2>
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--muted)] hidden md:block">
+          <div className="font-mono text-sm text-[var(--muted)] hidden md:block">
             05 étapes
           </div>
         </div>
@@ -302,7 +302,7 @@ export default function ServicesPage() {
               key={step.letter}
               className={`pr-0 md:pr-6 ${i < steps.length - 1 ? "md:border-r border-[var(--hairline)]" : ""}`}
             >
-              <div className="font-[family-name:var(--font-display)] italic text-4xl md:text-[44px] text-[var(--accent)] opacity-30 mb-3.5">
+              <div className="font-[family-name:var(--font-display)] text-4xl md:text-[44px] text-[var(--accent)] opacity-30 mb-3.5">
                 {step.letter}
               </div>
               <h4 className="font-[family-name:var(--font-display)] text-xl mb-2">{step.title}</h4>
@@ -317,7 +317,7 @@ export default function ServicesPage() {
         <div className="border border-[var(--hairline)] p-8 md:p-14 flex flex-col md:flex-row items-stretch md:items-end justify-between gap-8 md:gap-10">
           <div>
             <h2 className="font-[family-name:var(--font-display)] text-4xl md:text-[54px] leading-[0.98] max-w-lg">
-              Un projet en tête ? <span className="italic text-[var(--accent)]">Parlons-en.</span>
+              Un projet en tête ? <span className="text-[var(--accent)]">Parlons-en.</span>
             </h2>
             <p className="mt-5 text-[var(--muted)] max-w-md leading-relaxed">
               Réponse sous 24h. Premier échange gratuit. Disponible pour missions freelance et
@@ -329,13 +329,13 @@ export default function ServicesPage() {
               href={CONTACT.whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="bg-[var(--accent)] text-[var(--background)] font-mono text-sm uppercase tracking-wide px-7 py-4 text-center hover:opacity-90 transition-opacity"
+              className="bg-[var(--accent)] text-[var(--background)] font-mono text-sm px-7 py-4 text-center hover:opacity-90 transition-opacity"
             >
               Discuter sur WhatsApp →
             </a>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="border border-[var(--hairline)] font-mono text-sm uppercase tracking-wide px-7 py-4 text-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              className="border border-[var(--hairline)] font-mono text-sm px-7 py-4 text-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             >
               Email direct
             </a>
@@ -344,7 +344,7 @@ export default function ServicesPage() {
       </section>
 
       {/* ── Footer ───────────────────────────────────────── */}
-      <footer className="px-6 md:px-12 lg:px-20 py-10 mt-auto border-t border-[var(--hairline)] flex items-center justify-between font-mono text-xs text-[var(--muted)]">
+      <footer className="px-6 md:px-12 lg:px-20 py-10 mt-auto border-t border-[var(--hairline)] flex items-center justify-between font-mono text-sm text-[var(--muted)]">
         <div>© {new Date().getFullYear()} Mouhamadou Diouf · Dakar 🇸🇳</div>
         <div>Services · v2</div>
       </footer>

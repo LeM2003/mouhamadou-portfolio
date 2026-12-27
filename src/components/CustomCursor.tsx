@@ -105,16 +105,16 @@ export function CustomCursor() {
         animate={{
           width: ringSize,
           height: ringSize,
-          // accent terre cuite #b04a23 = rgb(176, 74, 35)
-          // foreground brun très foncé #1a0f08 = rgb(26, 15, 8)
+          // ocre foncé, visible sur fond clair comme sur bleu-vert : rgb(208, 138, 78)
+          // gris-bleu neutre au repos : rgb(120, 145, 155)
           borderColor: hovering
-            ? "rgba(176, 74, 35, 1)"
-            : "rgba(26, 15, 8, 0.35)",
+            ? "rgba(208, 138, 78, 1)"
+            : "rgba(120, 145, 155, 0.7)",
           backgroundColor: hasText
-            ? "rgba(176, 74, 35, 0.95)"
+            ? "rgba(5, 61, 83, 0.95)"
             : hovering
-            ? "rgba(176, 74, 35, 0.08)"
-            : "rgba(176, 74, 35, 0)",
+            ? "rgba(208, 138, 78, 0.08)"
+            : "rgba(208, 138, 78, 0)",
         }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
       >
@@ -127,8 +127,8 @@ export function CustomCursor() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-center px-2 leading-tight"
-              style={{ color: "#fdf6ec" }}
+              className="font-mono text-sm font-medium text-center px-2 leading-tight"
+              style={{ color: "#ffffff" }}
             >
               {cursorText}
             </motion.span>

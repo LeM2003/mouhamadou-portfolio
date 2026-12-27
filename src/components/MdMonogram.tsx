@@ -113,7 +113,7 @@ export function MdMonogram() {
               }
             : undefined
         }
-        className="font-[family-name:var(--font-display)] text-[10rem] md:text-[14rem] lg:text-[18rem] leading-[0.85] tracking-tighter text-[var(--accent)] italic select-none will-change-transform"
+        className="font-[family-name:var(--font-display)] text-[10rem] md:text-[14rem] lg:text-[18rem] leading-[0.85] tracking-tighter text-[var(--accent)] select-none will-change-transform"
         aria-label="MD — initiales de Mouhamadou Diouf"
       >
         <span suppressHydrationWarning>{display}</span>
