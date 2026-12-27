@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { projetsAccueil } from "@/data/accueil";
+import { projetsAccueil, WHATSAPP } from "@/data/accueil";
 import { preparerTrait, type Cle, type Vue } from "./trait";
 
 const VUES: { cle: Vue; nom: string; ecran: string; w: number; h: number }[] = [
@@ -100,6 +100,10 @@ export function Explorateur({ children }: { children?: ReactNode }) {
     <section ref={racine} id="projets" className="explorateur" data-vue={vue} data-projet={cle} aria-labelledby="titre-projets">
       {/* ancienne adresse de cette partie, gardée pour les liens déjà partagés */}
       <span id="realisations" />
+      {/* cibles des liens « votre besoin » : le navigateur y revient même si l'adresse n'a pas changé */}
+      {projetsAccueil.map((p) => (
+        <span key={p.cle} id={p.cle} />
+      ))}
       <div className="tete large">
         <h2 id="titre-projets">
           Du{" "}
@@ -173,12 +177,24 @@ export function Explorateur({ children }: { children?: ReactNode }) {
                         alt={`Accueil de ${p.nom} sur ${v.ecran} : ${p.accroche}`}
                       />
                     ))}
+                    {VUES.map((v) => (
+                      <svg
+                        key={v.cle}
+                        className={`preuve s-${v.cle}`}
+                        viewBox={v.cle === "pc" ? "0 0 960 645" : "0 0 390 800"}
+                        preserveAspectRatio="xMidYMin slice"
+                        aria-hidden="true"
+                      >
+                        <path d={p.preuve[v.cle]} pathLength={1} />
+                      </svg>
+                    ))}
                     <span className="agrandir" aria-hidden="true">
                       <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M11 2h5v5M7 16H2v-5M16 2l-6 6M2 16l6-6" />
                       </svg>
                     </span>
                   </button>
+                  <figcaption>{p.preuve.legende}</figcaption>
                 </figure>
                 <div className="fiche">
                   <h3>{p.titre}</h3>
@@ -189,16 +205,25 @@ export function Explorateur({ children }: { children?: ReactNode }) {
                       <dd>{p.probleme}</dd>
                     </div>
                     <div>
-                      <dt>Ce que j’ai fait</dt>
-                      <dd>{p.fait}</dd>
+                      <dt>{p.decisionTitre}</dt>
+                      <dd>{p.decision}</dd>
                     </div>
-                    {p.avec && (
-                      <div>
-                        <dt>Avec quoi</dt>
-                        <dd>{p.avec}</dd>
-                      </div>
-                    )}
+                    <div>
+                      <dt>Le résultat</dt>
+                      <dd>{p.resultat}</dd>
+                    </div>
                   </dl>
+                  {p.avec && <p className="avec">Avec {p.avec}</p>}
+                  <a
+                    className="bouton ecrire"
+                    href={`${WHATSAPP}?text=${encodeURIComponent(p.contact.message)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {p.contact.bouton}
+                    <span className="lu"> (ouvre WhatsApp dans un nouvel onglet)</span>
+                  </a>
+                  <p className="note">WhatsApp s’ouvre avec un brouillon. Vous le relisez avant d’envoyer.</p>
                   <Link className="etude" href={p.fiche}>
                     Voir {p.nom} en détail
                   </Link>

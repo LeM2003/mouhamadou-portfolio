@@ -10,6 +10,9 @@ import type { Identite } from "./seo-identite";
  */
 export const SITE_URL = "https://mouhamadou-portfolio.vercel.app";
 
+/** Profil Diouf Builds : lien visible, vidéos de l'accueil et `sameAs` partent d'ici. */
+export const TIKTOK = "https://www.tiktok.com/@mouha.m.10";
+
 /**
  * Pourquoi c'est important : sur « Mouhamadou Diouf », Google mélange
  * plusieurs homonymes. `sameAs` lui dit quels profils sont les MIENS, et
@@ -32,6 +35,7 @@ export const identite: Identite = {
   sameAs: [
     "https://www.linkedin.com/in/mouhamadoudiouf/",
     "https://github.com/LeM2003",
+    TIKTOK,
     // URL de production publique — l'alias *-lem2003s-projects.vercel.app
     // est derrière la protection Vercel (redirige vers la page de connexion).
     "https://mouhamadou-cv.vercel.app",

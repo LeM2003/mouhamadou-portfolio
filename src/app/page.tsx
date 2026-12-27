@@ -4,8 +4,9 @@ import { CommandPaletteTrigger } from "@/components/CommandPaletteTrigger";
 import { CopierAdresse } from "@/components/accueil/CopierAdresse";
 import { Explorateur } from "@/components/accueil/Explorateur";
 import { Mur } from "@/components/accueil/Mur";
-import { identite, SITE_URL } from "@/lib/identite";
+import { identite, SITE_URL, TIKTOK } from "@/lib/identite";
 import { jsonLdString, personJsonLd } from "@/lib/seo-identite";
+import { projetsAccueil, videosAccueil, WHATSAPP } from "@/data/accueil";
 import "./accueil.css";
 
 // Titre et description hérités de src/app/layout.tsx ; seule la canonique est propre à la home.
@@ -41,7 +42,6 @@ const preuves = [
 ] as const;
 
 const RECRUTE_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Un poste à vous proposer")}&body=${encodeURIComponent("Bonjour Mouhamadou,\n\nLe poste : \nL'entreprise : \n")}`;
-const WHATSAPP = "https://wa.me/221783019983";
 const CV_PDF = "/CV-Mouhamadou-Diouf.pdf";
 
 const autresEtudes = [
@@ -144,6 +144,25 @@ export default function Home() {
         </div>
       </header>
 
+      <nav className="besoins" aria-labelledby="titre-besoins">
+        <div className="large">
+          <p id="titre-besoins">Votre besoin&nbsp;?</p>
+          <ul>
+            {projetsAccueil.map((p) => (
+              <li key={p.cle}>
+                {/* <a> et non <Link> : l'explorateur écoute le changement d'ancre du navigateur */}
+                <a href={`#${p.cle}`}>
+                  <span>
+                    <b>{p.besoin}</b>
+                    <small>{p.nom}</small>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
       <main>
         <Explorateur>
           <div className="autres">
@@ -157,6 +176,63 @@ export default function Home() {
             </ul>
           </div>
         </Explorateur>
+
+        {/* Diouf Builds : liens simples vers TikTok, sans lecteur ni image distante. */}
+        <section className="builds" aria-labelledby="titre-builds">
+          <div className="large">
+            <div className="builds-tete">
+              <h2 id="titre-builds">Diouf Builds</h2>
+              <p>
+                Moi, c’est <b>Mouhamadou Diouf</b>. Sous le nom Diouf Builds, j’explique en vidéos courtes des problèmes
+                concrets : encaisser en ligne, fiabiliser une IA, passer d’une application à un produit.
+              </p>
+              <a className="lien" href={TIKTOK} target="_blank" rel="noopener noreferrer">
+                @mouha.m.10 sur TikTok<span className="lu"> (nouvel onglet)</span>
+              </a>
+            </div>
+            <ul className="videos">
+              {videosAccueil.map((v) => (
+                <li key={v.url}>
+                  <div className="affiche">
+                    <svg className="motif" viewBox="0 0 100 100" aria-hidden="true">
+                      {v.motif.flatMap((ligne, j) =>
+                        [...ligne].map((c, i) => (
+                          <g key={`${i}-${j}`} className={c === "#" ? "ouvert" : "plein-mur"} transform={`translate(${i * 20} ${j * 20})`}>
+                            <path className="fond" d="M1 1h18v18H1z" />
+                            {c === "#" && (
+                              <>
+                                <path fill="#02303f" d="M1 1h18l-5 5H6z" />
+                                <path fill="#03425a" d="M1 1l5 5v8l-5 5z" />
+                                <path fill="#6fa9bd" d="M19 1v18l-5-5V6z" />
+                                <path fill="#2f7c97" d="M1 19l5-5h8l5 5z" />
+                              </>
+                            )}
+                          </g>
+                        )),
+                      )}
+                    </svg>
+                    <h3>
+                      <a href={v.url} target="_blank" rel="noopener noreferrer">
+                        {v.sujet}
+                        <span className="lu">, vidéo TikTok de {v.duree} secondes (nouvel onglet)</span>
+                      </a>
+                    </h3>
+                    <p className="lecture" aria-hidden="true">
+                      <svg width="34" height="34" viewBox="0 0 34 34">
+                        <path fill="#fff" d="M0 0h34v34H0z" />
+                        <path fill="#053d53" d="M13 10l12 7-12 7z" />
+                      </svg>
+                      {v.duree}&nbsp;s
+                    </p>
+                  </div>
+                  <p className="liee">
+                    {v.projet.lien}&nbsp;: <Link href={v.projet.href}>{v.projet.nom}</Link>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <section className="bloc" id="services" aria-labelledby="titre-services">
           <div className="large">

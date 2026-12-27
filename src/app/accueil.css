@@ -48,6 +48,44 @@ img,svg{display:block}
 .ombre{fill:#a95c29}
 .photo{width:100%;height:284px;object-fit:cover;object-position:50% 10%}
 
+/* --- les trois besoins : une porte par projet, sous l'ouverture --- */
+.besoins{border-block:1px solid var(--trait)}
+.besoins .large{padding-block:10px}
+.besoins p{font-weight:700}
+.besoins ul{display:grid;list-style:none}
+.besoins li+li{border-top:1px solid var(--trait)}
+.besoins a{display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 4px;text-decoration:none;line-height:1.2}
+.besoins a::before{content:"";flex:none;width:16px;height:16px;border-style:solid;border-width:5px 3px 3px 5px;border-color:#02303f #6fa9bd #2f7c97 #03425a;background:var(--creux);transition:border-width .2s}
+.besoins a:hover::before,.besoins a:focus-visible::before{border-width:3px 5px 5px 3px}
+.besoins b,.besoins small{display:block}
+.besoins small{font-size:14px}
+.besoins a:hover b{text-decoration:underline;text-underline-offset:.24em}
+
+/* --- Diouf Builds : trois affiches en claustra qui mènent aux vidéos --- */
+.builds .large{padding-block:36px}
+.builds+.bloc{border-top:1px solid var(--trait)}
+.builds h2{font-size:clamp(30px,8.4vw,46px)}
+.builds-tete p{margin-top:8px;max-width:34em}
+.videos{display:grid;gap:18px;margin-top:18px;list-style:none}
+.videos li{display:flex;flex-direction:column}
+.affiche{position:relative;flex:1;display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:1fr auto;gap:10px 16px;align-items:start;padding:16px;overflow:hidden;background:var(--tunique-nuit);color:#fff}
+.affiche h3{font-size:22px}
+.affiche h3 a{text-decoration:none}
+.affiche h3 a::after{content:"";position:absolute;inset:0}
+.affiche:hover h3 a{text-decoration:underline;text-decoration-thickness:2px}
+.affiche h3 a:focus-visible{outline:0}
+.affiche h3 a:focus-visible::after{outline:3px solid #fff;outline-offset:-7px}
+.motif{grid-row:1/3;width:100%;height:auto}
+.motif .fond{fill:var(--tunique)}
+.motif .ouvert .fond{fill:var(--creux)}
+.motif .ouvert path:not(.fond){transition:transform .25s}
+.affiche:hover .motif .ouvert path:not(.fond),.affiche:focus-within .motif .ouvert path:not(.fond){transform:translate(1px,1px)}
+.lecture{grid-column:2;pointer-events:none;display:flex;align-items:center;gap:10px;font-weight:700}
+.lecture svg{transition:transform .2s}
+.affiche:hover .lecture svg,.affiche:focus-within .lecture svg{transform:translateX(5px)}
+.liee{margin-top:2px;font-size:15px}
+.liee a{display:inline-block;padding-block:11px;font-weight:700}
+
 /* --- projets --- */
 .explorateur{position:relative;background:var(--tunique-nuit);color:#fff}
 .explorateur :focus-visible{outline-color:#fff}
@@ -94,6 +132,30 @@ img,svg{display:block}
 .fiche .role{margin-top:6px}
 .fiche dl{margin-top:14px;display:grid;gap:10px}
 .fiche dt{font-weight:700}
+
+/* preuve : le passage souligné sur la capture, sa légende, puis problème, décision, résultat reliés par un fil */
+.preuve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.preuve path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 1.1}
+#p-liggeyo .preuve path{stroke:#055573}
+.explorateur[data-vue="pc"] .s-pc,.explorateur[data-vue="tel"] .s-tel{display:block}
+.attend .preuve{opacity:0}
+.attend .fiche dl>div::after{transform:scaleY(0)}
+.projet figure{margin:0}
+.projet figcaption{margin-top:8px;font-size:15px;line-height:1.35;text-align:center}
+.fiche dl>div{position:relative;padding-left:24px}
+.fiche dl>div::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;border:2px solid #fff}
+.fiche dl>div:last-child::before{background:#fff}
+.fiche dl>div:not(:last-child)::after{content:"";position:absolute;left:5px;top:calc(.45em + 11px);bottom:calc(-10px - .45em);width:1px;background:#fff;transform-origin:top}
+.fiche .avec,.fiche .note{font-size:15px}
+.fiche .avec{margin-top:10px}
+.fiche .ecrire{margin-top:16px;border-color:#fff;background:#fff;color:#0b2028;text-align:center}
+.fiche .ecrire:hover{background:#d5e4e8}
+.fiche .note{margin-top:6px}
+.fiche .etude{display:flex;width:fit-content;margin-top:4px}
+/* à chaque changement de projet ou de vue : le trait se dessine, le fil descend */
+.explorateur.pret:not(.attend) .preuve path{animation:souligner .7s .3s cubic-bezier(.45,.05,.35,1) backwards}
+.explorateur.pret:not(.attend) .fiche dl>div::after{animation:descendre .35s .1s ease-out backwards}
+.explorateur.pret:not(.attend) .fiche dl>div:nth-child(2)::after{animation-delay:.45s}
 
 /* --- le trait : part de « besoin », devient le cadre, puis l’écran apparaît. Une seule fois. --- */
 .fil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
@@ -143,6 +205,8 @@ dialog :focus-visible{outline-color:var(--encre)!important}
   &{--marge:28px}
   .texte{padding-bottom:26px}
   .texte .actions .bouton{flex:0 1 200px}
+  .besoins ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+  .besoins li+li{border-top:0}
   .menu{justify-content:flex-start;gap:28px}
   .facade{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
   .mur{width:auto;margin:20px 18px 20px var(--marge)}
@@ -158,7 +222,10 @@ dialog :focus-visible{outline-color:var(--encre)!important}
 @media (min-width:900px){
   &{--marge:36px;--panneau:clamp(400px,43vw,640px)}
   &{font-size:18px}
-  .ouverture{display:grid;grid-template-columns:minmax(0,1fr) var(--panneau);min-height:min(100svh,820px)}
+  .ouverture{display:grid;grid-template-columns:minmax(0,1fr) var(--panneau);min-height:calc(min(100svh,820px) - 78px)}
+  .besoins .large{display:flex;align-items:center;gap:28px}
+  .besoins p{flex:none}
+  .besoins ul{flex:1}
   .texte{display:flex;flex-direction:column;padding:12px 32px 28px max(var(--marge),calc((100vw - 1384px)/2 + 36px))}
   .texte h1{font-size:min(6.9vw,118px);white-space:normal;margin-top:auto;padding-top:14px;line-height:1.02}
   .metier{margin-top:.8em;font-size:21px}
@@ -167,6 +234,13 @@ dialog :focus-visible{outline-color:var(--encre)!important}
   .mur{width:calc(var(--panneau)*.915);margin:calc(var(--panneau)*.042) 0 calc(var(--panneau)*.035) calc(var(--panneau)*.042)}
   .photo{flex:1 1 0;height:0;min-height:calc(var(--panneau)*.56);object-position:50% 14%}
 
+  .builds .large{padding-block:52px}
+  .builds-tete{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:36px}
+  .builds-tete p{margin:0}
+  .videos{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}
+  .affiche{display:flex;flex-direction:column;gap:18px;padding:24px}
+  .affiche h3{font-size:27px;margin-bottom:auto}
+  .motif{width:112px}
   .tete{padding-block:34px 22px}
   .scene{padding-block:26px 44px}
   .explorateur{--pcw:clamp(480px,min(58cqi,calc((100svh - 260px)*1.488)),800px);--pch:calc(var(--pcw)*.672);--telh:var(--pch);--telw:calc(var(--pch)*.52);--p:calc(var(--pcw)*.024)}
@@ -187,8 +261,8 @@ dialog :focus-visible{outline-color:var(--encre)!important}
 }
 @media (min-width:900px) and (max-width:1240px){.fiche{padding-top:118px}.fiche h3{font-size:25px}&{font-size:17px}}
 /* écran ordinaire : le romain est fin sur fond clair, on l’épaissit un peu */
-@media (max-resolution:1.4dppx){.phrase,.direct,.faits dd,.bloc p,.etapes li{-webkit-text-stroke:.3px currentColor}.direct a{-webkit-text-stroke:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (max-resolution:1.4dppx){.phrase,.direct,.faits dd,.bloc p,.etapes li,.builds-tete p,.liee{-webkit-text-stroke:.3px currentColor}.direct a{-webkit-text-stroke:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.affiche .lecture svg,.affiche .motif .ouvert path:not(.fond){transform:none!important}}
 
 /* --- ajouts : études de cas, services, preuves, pied --- */
 .menu .chercher{display:none}
@@ -245,6 +319,9 @@ dialog :focus-visible{outline-color:var(--encre)!important}
 }
 @media (prefers-color-scheme:dark){&{--survol:#0e3a49;--plein:#edf2f2;--sur-plein:#0b2028}}
 }
+
+@keyframes souligner{from{stroke-dashoffset:1.02}}
+@keyframes descendre{from{transform:scaleY(0)}}
 
 /* Hors de .accueil : dans un <use>, le navigateur ne voit pas toujours les parents. */
 .mur-creux{transform:translate(calc((var(--sens) + var(--vx)) * 1px),calc((var(--vy) - .7) * 1px));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
