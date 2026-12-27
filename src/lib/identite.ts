@@ -51,7 +51,6 @@ export const identite: Identite = {
     "Data Science",
     "RAG",
     "Automatisation IA",
-    "Product Ownership",
   ],
   address: { locality: "Dakar", country: "SN" },
 };

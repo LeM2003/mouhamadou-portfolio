@@ -41,10 +41,10 @@ export const experience: ExperienceEntry[] = [
     period: "Juin 2026 — en cours",
     location: "Dakar, Sénégal (remote-friendly)",
     summary:
-      "Premier poste professionnel. Pilotage produit d'une agence IA & Web — roadmap, priorisation, coordination technique, de la vision au déploiement.",
+      "Premier poste professionnel, dans une agence IA et web à Dakar. Cadrage et développement du site de l'agence (Next.js, TypeScript).",
     highlights: [
       "Partenariat stratégique signé avec Zeksta Technology (Inde) pour accélérer la transformation digitale en Afrique",
-      "Coordination technique du site Auryntix (Next.js 16 + GSAP) et des produits en portefeuille",
+      "Refonte d'un site d'entreprise : passage de WordPress à Next.js, administration avec des droits selon le rôle",
     ],
     verified: true,
   },

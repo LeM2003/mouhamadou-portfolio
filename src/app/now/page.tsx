@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 const focuses = [
   {
     num: "01",
-    category: "Product & Leadership",
+    category: "Travail",
     title: "Développeur et Data Analyst junior @Auryntix",
     description:
-      "Transformation d'une vision en roadmap produit, priorisation des besoins, coordination de l'équipe technique et pilotage de la delivery. Partenariat stratégique signé avec Zeksta Technology (Inde) pour accélérer la transformation digitale en Afrique.",
+      "Cadrage et développement du site de l'agence, refonte d'un site d'entreprise de WordPress vers Next.js. Partenariat stratégique signé avec Zeksta Technology (Inde) pour accélérer la transformation digitale en Afrique.",
   },
   {
     num: "02",
