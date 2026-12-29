@@ -23,13 +23,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Mouhamadou Diouf — Développeur web et IA · Dakar",
   description:
-    "Mouhamadou Diouf, Développeur web et IA à Dakar : je conçois et livre des produits web et IA — sites, applications, tableaux de bord, automatisations — pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
+    "Mouhamadou Diouf (Diouf Builds), Développeur web et IA à Dakar : je conçois et livre des produits web et IA — sites, applications, tableaux de bord, automatisations — pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
   openGraph: {
     title: "Mouhamadou Diouf — Développeur web et IA · Dakar",
     description:
       "Sites web, applications, tableaux de bord et automatisations IA conçus depuis Dakar.",
     url: SITE_URL,
-    siteName: "Mouhamadou Diouf",
+    siteName: "Mouhamadou Diouf · Diouf Builds",
     locale: "fr_FR",
     type: "website",
   },

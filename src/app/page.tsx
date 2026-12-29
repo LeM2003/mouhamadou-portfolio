@@ -4,7 +4,7 @@ import { CommandPaletteTrigger } from "@/components/CommandPaletteTrigger";
 import { CopierAdresse } from "@/components/accueil/CopierAdresse";
 import { Explorateur } from "@/components/accueil/Explorateur";
 import { Mur } from "@/components/accueil/Mur";
-import { identite, SITE_URL, TIKTOK } from "@/lib/identite";
+import { identite, SITE_URL, TIKTOK, X } from "@/lib/identite";
 import { jsonLdString, personJsonLd } from "@/lib/seo-identite";
 import { projetsAccueil, videosAccueil, WHATSAPP } from "@/data/accueil";
 import "./accueil.css";
@@ -346,6 +346,9 @@ export default function Home() {
               </a>{" "}
               <a href="https://github.com/LeM2003" target="_blank" rel="noreferrer">
                 GitHub
+              </a>{" "}
+              <a href={X} target="_blank" rel="noreferrer">
+                X
               </a>{" "}
               <a href={CV_PDF} target="_blank" rel="noopener">
                 Mon CV (PDF)

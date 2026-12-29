@@ -12,6 +12,7 @@ export const SITE_URL = "https://mouhamadou-portfolio.vercel.app";
 
 /** Profil Diouf Builds : lien visible, vidéos de l'accueil et `sameAs` partent d'ici. */
 export const TIKTOK = "https://www.tiktok.com/@mouha.m.10";
+export const X = "https://x.com/dioufbuilds";
 
 /**
  * Pourquoi c'est important : sur « Mouhamadou Diouf », Google mélange
@@ -24,7 +25,7 @@ export const TIKTOK = "https://www.tiktok.com/@mouha.m.10";
  */
 export const identite: Identite = {
   name: "Mouhamadou Diouf",
-  alternateName: ["LeM"],
+  alternateName: ["Diouf Builds", "LeM"],
   url: SITE_URL,
   jobTitle: "Développeur web et IA",
   description:
@@ -36,6 +37,7 @@ export const identite: Identite = {
     "https://www.linkedin.com/in/mouhamadoudiouf/",
     "https://github.com/LeM2003",
     TIKTOK,
+    X,
     // URL de production publique — l'alias *-lem2003s-projects.vercel.app
     // est derrière la protection Vercel (redirige vers la page de connexion).
     "https://mouhamadou-cv.vercel.app",
