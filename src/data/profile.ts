@@ -36,7 +36,7 @@ export type SkillGroup = {
 export const experience: ExperienceEntry[] = [
   {
     id: "auryntix-po",
-    role: "Développement web et IA",
+    role: "Product Owner",
     org: "Auryntix",
     period: "2026 — en cours",
     location: "Dakar, Sénégal (remote-friendly)",

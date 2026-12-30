@@ -378,7 +378,7 @@ export default function Home() {
             <dl className="faits">
               <div>
                 <dt>Travail</dt>
-                <dd>Auryntix, agence IA et web à Dakar, depuis 2026.</dd>
+                <dd>Product Owner chez Auryntix, agence IA et web à Dakar, depuis 2026.</dd>
               </div>
               <div>
                 <dt>Études</dt>
