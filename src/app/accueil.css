@@ -29,18 +29,18 @@ button,input,select{font:inherit;color:inherit}
 .menu a:hover{text-decoration:underline;text-decoration-thickness:2px}.menu button{margin-left:auto;gap:8px}
 kbd{font:0.875rem var(--font-instrument),sans-serif;border:1px solid;padding:1px 6px}
 .mur{width:100%;height:auto;overflow:visible;margin-top:14px}.mur.deux{display:none}
-.mur.pose use{animation:pose .5s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--n)*9ms)}
-@keyframes pose{from{transform:translateY(-60px);opacity:0}}
+.mur.pose use{animation:accueil-pose .5s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--n)*9ms)}
+
 .scene{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:0 24px;align-items:end;margin-top:20px}
 .dire{padding-bottom:22px;align-self:center}
 h1{font-size:1.1875rem;font-weight:700;line-height:1.35}
 .promesse{font-size:clamp(2.375rem,min(5.1vw,9vh),4.25rem);margin-top:8px}
 .guide{position:relative;align-self:end;display:flex;justify-content:center}
 .guide::before{content:"";position:absolute;left:-6%;right:-60%;bottom:0;height:23%;background:var(--terre);opacity:.2;transform:skewX(-34deg);transform-origin:bottom}
-.perso{position:relative;width:min(100%,430px,46vh);aspect-ratio:3/4;overflow:hidden;animation:souffle 4.5s ease-in-out infinite;transform-origin:50% 100%}
+.perso{position:relative;width:min(100%,430px,46vh);aspect-ratio:3/4;overflow:hidden;animation:accueil-souffle 4.5s ease-in-out infinite;transform-origin:50% 100%}
 .perso img{position:absolute;inset:0;width:100%;opacity:0}.perso img.la{opacity:1}
-.perso.saute{animation:saute .42s cubic-bezier(.3,1.5,.5,1)}.perso.saute-encore{animation:saute2 .42s cubic-bezier(.3,1.5,.5,1)}@keyframes saute2{0%{transform:scale(1.03,.95)}100%{transform:none}}
-@keyframes souffle{50%{transform:scaleY(1.008)}}@keyframes saute{0%{transform:scale(1.03,.95)}100%{transform:none}}
+.perso.saute{animation:accueil-saute .42s cubic-bezier(.3,1.5,.5,1)}.perso.saute-encore{animation:accueil-saute2 .42s cubic-bezier(.3,1.5,.5,1)}
+
 .prod{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;margin-top:8px}
 /* le guichet : la question et la réponse */
 .guichet{background:var(--nuit);color:#fff}
@@ -133,7 +133,7 @@ footer{background:var(--creux);color:#fff}footer .large{display:flex;flex-wrap:w
 .courriel{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}.mail{overflow-wrap:anywhere}.contact .liens{margin-top:14px}
 dialog{border:0;padding:0;margin:auto;color:#fff}dialog::backdrop{background:#022c3bcc}
 .zoom img{width:100%}
-.mur.pose use{animation:pose .5s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--n)*9ms)}
+.mur.pose use{animation:accueil-pose .5s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(var(--n)*9ms)}
 .visite{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;margin-top:2px}
 .petits{grid-template-columns:repeat(3,minmax(0,1fr))}
 .petits img{height:auto}
@@ -145,3 +145,8 @@ h1,h2,h3,p,dd,summary,.bt,.lien{overflow-wrap:break-word}
 }
 /* le socle Tailwind retire le soulignement des liens : on le rend, sans priorité sur les règles ci-dessus */
 :where(.accueil) a{text-decoration-line:underline}
+/* les animations doivent être déclarées hors des règles imbriquées */
+@keyframes accueil-pose{from{transform:translateY(-60px);opacity:0}}
+@keyframes accueil-saute2{0%{transform:scale(1.03,.95)}100%{transform:none}}
+@keyframes accueil-souffle{50%{transform:scaleY(1.008)}}
+@keyframes accueil-saute{0%{transform:scale(1.03,.95)}100%{transform:none}}
