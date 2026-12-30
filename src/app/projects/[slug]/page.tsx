@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </span>
         </div>
 
-        <h1 className="relative [overflow-wrap:anywhere] font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-normal leading-[0.95] tracking-tight max-w-4xl">
+        <h1 className="relative [overflow-wrap:anywhere] font-[family-name:var(--font-display)] text-[2rem] sm:text-5xl md:text-7xl lg:text-8xl font-normal leading-[0.95] tracking-tight max-w-4xl">
           {project.name}
         </h1>
         <p className="relative mt-6 font-mono text-sm text-[var(--muted)]">
