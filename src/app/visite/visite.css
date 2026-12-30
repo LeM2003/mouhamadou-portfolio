@@ -1,0 +1,53 @@
+/* Visite 3D (30/12/2026). Tout est limité à .visite3d. */
+html:has(.visite3d){background:#e5a467}
+body:has(.visite3d.fige){overflow:hidden}
+.visite3d{
+color-scheme:light;color-scheme:light;color:#0b2028;font:17px/1.42 var(--font-instrument),system-ui,sans-serif;overflow-x:clip;width:100%;
+}
+.visite3d{
+*{box-sizing:border-box;min-width:0}
+
+h1,h2,h3,p{margin:0}h2,h3{font-family:var(--font-display),Georgia,serif;font-weight:400;line-height:1.1}
+button,input{font:inherit;color:inherit}a{color:inherit;text-underline-offset:.24em}
+:focus-visible{outline:3px solid #0b2028;outline-offset:3px}
+#ciel{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+&.fige #route{height:100vh!important}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding:8px clamp(14px,3vw,36px);pointer-events:none}
+header>*{pointer-events:auto}header h1{font-size:16px;line-height:1.25;margin-right:auto}header h1 span{display:block;font-weight:400}
+header a,header button{display:inline-flex;align-items:center;min-height:44px;font-weight:700;background:none;border:0;padding:0;cursor:pointer}
+&.nuit header{color:#fff}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 18px;border:2px solid #0b2028;background:none;font-weight:700;line-height:1.15;text-decoration:none;cursor:pointer;text-align:center}
+.bt.plein{background:#053d53;border-color:#053d53;color:#fff}@media(hover:hover){.bt:hover{background:#0b2028;color:#fff}}
+/* la bulle : c'est lui qui parle */
+#bulle{position:fixed;z-index:4;left:clamp(14px,5vw,72px);bottom:clamp(14px,5vh,44px);width:min(440px,33vw);background:#fff;padding:18px 20px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2),visibility .25s}
+#bulle.la{opacity:1;visibility:visible;transform:none}
+#bulle::after{content:"";position:absolute;right:-17px;top:36px;border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#fff}
+#dit{font-size:19px;min-height:2.8em}#dit .reste{opacity:0}#actes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#actes:empty{display:none}
+#pas{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px}#pas:empty{display:none}#pas button{background:none;border:0;padding:0;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:.24em;cursor:pointer}
+#pas span{align-self:center}
+#porte{position:fixed;z-index:3;inset:22% 25% 18%;background:none;border:0;cursor:pointer}
+#toc{position:fixed;z-index:3;left:0;right:0;top:16%;text-align:center;font:clamp(56px,13vw,150px)/1 var(--font-display),serif;color:#053d53;pointer-events:none;opacity:0}
+#toc.la{animation:toc .5s cubic-bezier(.2,1.6,.4,1)}@keyframes toc{0%{opacity:0;transform:scale(.6) rotate(-5deg)}35%,75%{opacity:1;transform:rotate(-3deg)}100%{opacity:0}}
+#voile{position:fixed;inset:0;z-index:2;background:#e5a467;opacity:0;pointer-events:none;transition:opacity .22s}#voile.la{opacity:1}
+.zone{display:flex;flex-wrap:wrap;gap:8px;width:100%}.teinte{display:inline-flex;align-items:center;gap:8px;flex:1 1 auto;justify-content:center;min-height:48px;padding:6px 10px;border:2px solid #6d8a90;background:#fff;cursor:pointer}.teinte i{width:22px;height:22px;border-radius:50%}.teinte[aria-pressed=true]{border-color:#0b2028;font-weight:700}
+header [hidden]{display:none}#liste{display:grid;padding:8px 20px 20px}#liste button,#liste a{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #b9c8c9;padding:11px 0;min-height:52px;font-weight:700;color:inherit;text-decoration:none;cursor:pointer}#liste span{display:block;font-weight:400;font-size:15.5px}
+.prixv{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between}.prixv input{width:100%;height:44px;margin:0;accent-color:#053d53;cursor:pointer}.gain{width:100%;background:#f1bd86;padding:8px 12px;display:flex;flex-wrap:wrap;gap:0 7px;align-items:baseline}.gain b{font:27px/1.1 var(--font-display),serif}
+#attente{position:fixed;inset:0;z-index:9;display:grid;place-content:center;gap:12px;justify-items:center;background:#e5a467;text-align:center;padding:24px;transition:opacity .4s}#attente b{font:34px var(--font-display),serif}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog{border:0;padding:0;width:min(440px,calc(100vw - 24px));max-height:92vh;color:#0b2028;background:#edf3f2}dialog::backdrop{background:#022c3bd9}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#053d53;color:#fff;padding:6px 16px}.haut button{background:none;border:0;min-height:44px;font-weight:700;cursor:pointer}
+#scene{padding:22px 20px 24px}#scene h3{font-size:27px}#scene p{margin-top:8px}#scene .bt{width:100%;margin-top:12px}
+.prix{display:flex;justify-content:space-between;align-items:baseline;border-block:1px solid #b9c8c9;padding-block:12px;margin-top:14px}.prix b{font-size:26px}
+#scene .wave{background:#1dc4ff;border-color:#1dc4ff;color:#062a3a}#scene .om{background:#ff7900;border-color:#ff7900;color:#1d0d00}
+#scene label{display:block;margin-top:14px;font-weight:700}#scene input{display:block;width:100%;min-height:48px;margin-top:5px;border:2px solid #0b2028;border-radius:0;padding:8px 10px;background:#fff}
+.demo{background:#f1bd86;padding:7px 11px;font-size:15px;font-weight:700}
+.diplome{background:#fff;border:10px solid #e5a467;outline:2px solid #6b3214;outline-offset:-6px;padding:26px 18px;text-align:center;animation:sort .9s cubic-bezier(.2,.8,.3,1)}.diplome strong{display:block;font:30px/1.15 var(--font-display),serif;margin-block:8px;overflow-wrap:anywhere}@keyframes sort{from{transform:translateY(-70%) rotate(-4deg);opacity:0}}
+@media(max-width:760px){
+ #bulle{left:14px;bottom:14px;padding:14px 16px;width:calc(100vw - 28px)}#bulle::after{right:auto;left:50%;top:-16px;border-width:0 12px 17px;border-color:transparent transparent #fff}
+ #dit{font-size:17.5px}#actes{gap:7px}#actes .bt{flex:1 1 auto;padding-inline:7px}.teinte{padding:6px 4px;font-size:15.5px;gap:6px}.zone{gap:6px}.teinte i{width:18px;height:18px}
+ header{gap:0 14px}header h1{flex:1 0 100%;order:-1;padding-top:6px}header a:first-of-type{margin-right:0}#son{margin-left:auto}#porte{inset:24% 14% 26%}
+}
+@media(prefers-reduced-motion:reduce){.diplome,#toc.la{animation-duration:.01s}#bulle{transition:none}}
+}
+.visite3d dialog{margin:auto}
+:where(.visite3d) a{text-decoration-line:underline}

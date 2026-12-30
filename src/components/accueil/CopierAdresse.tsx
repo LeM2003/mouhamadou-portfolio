@@ -27,10 +27,10 @@ export function CopierAdresse({ email }: { email: string }) {
   return (
     <>
       <div className="courriel">
-        <a ref={lien} className="adresse" href={`mailto:${email}`}>
+        <a ref={lien} className="lien mail" href={`mailto:${email}`}>
           {email}
         </a>
-        <button className="bouton" type="button" onClick={copier}>
+        <button className="bt" type="button" onClick={copier}>
           {etat || "Copier l’adresse"}
         </button>
       </div>

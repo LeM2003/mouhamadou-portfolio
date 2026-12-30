@@ -15,7 +15,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motio
  *
  * → Le visiteur n'a plus un curseur "joli". Il a un curseur qui LIT
  *   les métadonnées techniques du portfolio. Signature "rendre visible
- *   l'invisible" (brief AI Product Builder).
+ *   l'invisible".
  *
  * Désactivé sur touch & prefers-reduced-motion.
  * Couleurs en RGBA explicites (Framer Motion ne sait pas animer color-mix).

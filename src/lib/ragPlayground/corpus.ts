@@ -34,7 +34,7 @@ export type Chunk = {
 export const corpus: Chunk[] = [
   {
     id: "olele-1",
-    text: "Olèle Systems (olelesystems.company) est un espace LMS déployé sur Liggeyo, la plateforme SaaS marque blanche de Mouhamadou — formations vidéo et quiz certifiants pour la diaspora africaine.",
+    text: "Olèle Systems (olelesystems.company) est un espace LMS déployé sur Liggeyo, la plateforme SaaS marque blanche de Mouhamadou — formations vidéo et quiz.",
     source: "Olèle Systems · description",
     coords: { x: 28, y: 35 },
     topics: ["lms", "formation", "produit", "education"],
@@ -48,7 +48,7 @@ export const corpus: Chunk[] = [
   },
   {
     id: "personalos-1",
-    text: "Personal OS V2 : dashboard personnel local-first avec assistant IA Groq (Llama 3.3 70B) sous 500ms de latence.",
+    text: "Personal OS V2 : dashboard personnel local-first avec assistant IA via Groq. Projet en pause.",
     source: "Personal OS V2 · description",
     coords: { x: 18, y: 72 },
     topics: ["dashboard", "local-first", "groq", "ia", "llm"],
@@ -62,10 +62,10 @@ export const corpus: Chunk[] = [
   },
   {
     id: "muslimapp-1",
-    text: "MuslimApp : PWA gratuite offline-first avec Coran, dhikr et invocations. Conçue pour la communauté musulmane en zone faible réseau.",
+    text: "MuslimApp : application web gratuite avec Coran, dhikr et invocations.",
     source: "MuslimApp · description",
     coords: { x: 10, y: 50 },
-    topics: ["pwa", "offline-first", "communaute", "open-source", "afrique"],
+    topics: ["pwa", "coran", "communaute", "open-source", "afrique"],
   },
   {
     id: "importmanager-1",

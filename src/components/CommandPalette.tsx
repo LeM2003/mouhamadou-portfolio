@@ -15,7 +15,7 @@ import { matchIntents, projectMeta, type Intent } from "@/lib/commandPalette/int
  *  - Génère un paragraphe contextuel sur-mesure (déterministe pour V1, LLM pour V2)
  *
  * Différence avec une search bar classique : on ne cherche pas du texte,
- * on identifie une INTENTION. C'est l'AI Product Builder mindset.
+ * on identifie une INTENTION.
  */
 export function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,13 +45,18 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
 
-  // Autofocus + reset à l'ouverture
+  // Autofocus à l'ouverture ; en fermant, le clavier revient où il était.
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
+    if (!isOpen) {
       setQuery("");
+      return;
     }
+    const avant = document.activeElement as HTMLElement | null;
+    const t = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => {
+      clearTimeout(t);
+      avant?.focus({ preventScroll: true });
+    };
   }, [isOpen]);
 
   const matchedIntents = query.trim().length >= 2 ? matchIntents(query, 3) : [];

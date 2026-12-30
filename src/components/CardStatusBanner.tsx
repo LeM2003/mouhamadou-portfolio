@@ -15,7 +15,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 const ROTATING_PHRASES = [
   "OPEN TO FREELANCE & COLLABORATIONS",
-  "BUILDING PERSONAL OS V2",
+  "BUILDING LIGGEYO CAMPUS",
   "MASTER DS/IA · SHIPPING WEEKLY",
 ];
 

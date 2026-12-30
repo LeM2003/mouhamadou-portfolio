@@ -89,7 +89,7 @@ export const skills: SkillGroup[] = [
   },
   {
     label: "IA & LLM",
-    items: ["Groq · Llama 3.3", "RAG", "Intégration LLM produit"],
+    items: ["Groq", "RAG", "Intégration LLM produit"],
   },
   {
     label: "Outils",

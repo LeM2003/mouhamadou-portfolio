@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CommandPaletteTrigger } from "@/components/CommandPaletteTrigger";
+import { Calculateur } from "@/components/accueil/Calculateur";
+import { Captures } from "@/components/accueil/Captures";
 import { CopierAdresse } from "@/components/accueil/CopierAdresse";
-import { Explorateur } from "@/components/accueil/Explorateur";
+import { Guide } from "@/components/accueil/Guide";
 import { Mur } from "@/components/accueil/Mur";
 import { identite, SITE_URL, TIKTOK, X } from "@/lib/identite";
 import { jsonLdString, personJsonLd } from "@/lib/seo-identite";
-import { projetsAccueil, videosAccueil, WHATSAPP } from "@/data/accueil";
+import { lienWhatsApp, videoAffiche, videosAccueil } from "@/data/accueil";
 import "./accueil.css";
 
 // Titre et description hérités de src/app/layout.tsx ; seule la canonique est propre à la home.
@@ -15,66 +18,35 @@ export const metadata: Metadata = {
 };
 
 const EMAIL = identite.email!;
-const ESTIMATION_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Demande d'estimation")}&body=${encodeURIComponent("Bonjour Mouhamadou,\n\nJe souhaite une estimation.\n\nMon besoin : \nDélai souhaité : \nBudget indicatif (facultatif) : \n\nMerci !")}`;
-
-// Preuves vérifiables (chiffres constatés le 16/11/2026). À remettre à jour à la main, jamais « arrondis en mieux ».
-// Le chiffre d'apprenants est celui d'une école cliente : à publier avec son accord.
-const preuves = [
-  {
-    titre: "Valeur",
-    accroche: "Un produit en production, utilisé par de vraies écoles.",
-    detail:
-      "Liggeyo Campus, par Liggeyo Groupe, permet à une école de vendre ses formations en ligne. L'une d'elles compte aujourd'hui plus de 170 apprenants, qui paient par Wave et Orange Money.",
-  },
-  {
-    titre: "Rigueur",
-    accroche: "Un produit qui tient dans la durée.",
-    detail:
-      "Près de 1 500 tests automatisés. Chaque école est isolée des autres. Les contrats, avis et acceptations sont horodatés et tracés. Les limites sont documentées, pas cachées.",
-  },
-  {
-    titre: "Expertise",
-    accroche: "Produit, données et IA.",
-    detail:
-      "Licence en statistiques et informatique décisionnelle (BEM Dakar, mémoire mention Très Bien). Master en Data Science et IA en cours (SWISS UMEF). Deuxième sur neuf équipes au bootcamp IA et Machine Learning GalsenAI × Umef Tech Community, avec SénéCare AI.",
-    lien: { label: "Lire le post LinkedIn", href: "https://lnkd.in/p/egf2ctnv" },
-  },
-] as const;
-
-const RECRUTE_MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Un poste à vous proposer")}&body=${encodeURIComponent("Bonjour Mouhamadou,\n\nLe poste : \nL'entreprise : \n")}`;
+const mail = (sujet: string, corps: string) =>
+  `mailto:${EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+const ESTIMATION = mail(
+  "Demande d'estimation",
+  "Bonjour Mouhamadou,\n\nJe souhaite une estimation.\n\nMon besoin : \nDélai souhaité : \nBudget indicatif (facultatif) : ",
+);
+const PROJET = mail("Demande d'estimation", "Bonjour Mouhamadou,\n\nMon besoin : ");
+const RECRUTE = mail("Un poste à vous proposer", "Bonjour Mouhamadou,\n\nLe poste : \nL'entreprise : ");
+const BONJOUR = lienWhatsApp("Bonjour Mouhamadou,\n\nJ’ai vu votre portfolio.\n\nMon besoin : ");
 const CV_PDF = "/CV-Mouhamadou-Diouf.pdf";
 
-const autresEtudes = [
-  { href: "/projects/daba-email-assistant", nom: "DABA : assistant e-mail avec IA" },
-  { href: "/projects/mce-senegal", nom: "MCE Sénégal : refonte d’un site et de son espace candidatures" },
+const offres = [
+  ["Développement web et SaaS", "Landing pages, sites vitrine, MVP SaaS et applications. Vous recevez les pages, l’application et sa mise en ligne."],
+  ["Analyse de données et Power BI", "Exploration de vos données et tableaux de bord lisibles, pour décider à partir de vos chiffres."],
+  ["Automatisation et intégration IA", "Assistants IA, recherche dans vos documents, tâches répétitives automatisées, avec les limites écrites noir sur blanc."],
+  ["Renfort d’équipe", "Un développeur dans votre équipe, à distance depuis Dakar, sur vos sprints."],
 ];
 
-const expertise = [
-  {
-    title: "Développement web & SaaS",
-    detail: "Landing pages, sites vitrine, MVP SaaS et applications. Besoin : une présence ou un produit en ligne fiable. Livrables : pages, application, déploiement.",
-  },
-  {
-    title: "Analyse de données & Power BI",
-    detail: "Exploration de vos données, tableaux de bord lisibles, premiers modèles si pertinent. Besoin : décider à partir de vos chiffres. Livrables : analyse, dashboard, recommandations.",
-  },
-  {
-    title: "Automatisation & intégration IA",
-    detail: "Assistants IA, RAG, automatisation de tâches. Besoin : gagner du temps sur le répétitif. Livrables : fonctionnalité intégrée, pipeline automatisé, documentation des limites.",
-  },
-  {
-    title: "Renfort d'équipe (régie)",
-    detail: "Une présence dev/product dans votre équipe, à distance depuis Dakar. Besoin : un renfort ponctuel encadré. Livrables : contributions sur vos sprints, communication directe.",
-  },
-];
+const etapes = ["Premier échange gratuit", "Analyse du besoin", "Proposition chiffrée", "Validation", "Réalisation"];
 
-const steps = [
-  "Premier échange gratuit",
-  "Analyse du besoin",
-  "Proposition chiffrée",
-  "Validation",
-  "Réalisation",
-];
+/** Lien vers un autre site : nouvel onglet, annoncé aux lecteurs d'écran. */
+function Dehors({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  return (
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span className="lu"> (nouvel onglet)</span>
+    </a>
+  );
+}
 
 export default function Home() {
   return (
@@ -97,172 +69,255 @@ export default function Home() {
         Aller aux projets
       </a>
 
-      <header className="ouverture">
-        <div className="texte">
-          <nav className="menu" aria-label="Menu">
-            <a href="#projets">Projets</a>
-            <Link href="/services">Services</Link>
-            <Link href="/collaboration">CV</Link>
-            <a className="large-seul" href="#a-propos">
-              À propos
-            </a>
-            <a href="#contact">Contact</a>
-            <CommandPaletteTrigger className="chercher" />
-          </nav>
-          <h1>Mouhamadou Diouf</h1>
-          <p className="metier">Développeur web et IA à Dakar</p>
-          <p className="phrase">Je développe des applications web, sur place ou à distance.</p>
-          <div className="actions">
-            <a className="bouton plein" href={CV_PDF} target="_blank" rel="noopener">
-              Mon CV<span className="lu"> (PDF, nouvel onglet)</span>
-            </a>
-            <a className="bouton" href="#contact">
-              Me contacter
-            </a>
-          </div>
-          <p className="direct">
-            <span>En production :</span>{" "}
-            <a href="https://liggeyo.com" target="_blank" rel="noopener noreferrer">
-              liggeyo.com
-            </a>{" "}
-            <a href="https://ndimbeul.app" target="_blank" rel="noopener noreferrer">
-              ndimbeul.app
-            </a>
-          </p>
+      <Guide
+        menu={
+          <>
+            <nav className="menu" aria-label="Menu">
+              <a href="#projets">Projets</a>
+              <a href="#services">Services</a>
+              <Link href="/collaboration">CV</Link>
+              <a className="apropos" href="#a-propos">
+                À propos
+              </a>
+              <a href="#contact">Contact</a>
+              <CommandPaletteTrigger className="chercher" />
+            </nav>
+            <Mur />
+          </>
+        }
+      >
+        <h1>Mouhamadou Diouf, développeur web et IA à Dakar</h1>
+        <p className="promesse">Vous avez un besoin. J’en fais une application.</p>
+        <div className="actions">
+          <Dehors className="bt plein" href={BONJOUR}>
+            Écrire sur WhatsApp
+          </Dehors>
+          <a className="bt" href={CV_PDF} target="_blank" rel="noopener">
+            Mon CV<span className="lu"> (PDF, nouvel onglet)</span>
+          </a>
         </div>
-        <div className="facade">
-          <Mur />
-          {/* eslint-disable-next-line @next/next/no-img-element -- 62 Ko, déjà à la bonne taille */}
-          <img
-            className="photo"
-            src="/mouhamadou-diouf.jpg"
-            width={600}
-            height={600}
-            fetchPriority="high"
-            alt="Mouhamadou Diouf en tunique bleu-vert, devant un mur ocre en claustras"
-          />
-        </div>
-      </header>
-
-      <nav className="besoins" aria-labelledby="titre-besoins">
-        <div className="large">
-          <p id="titre-besoins">Votre besoin&nbsp;?</p>
-          <ul>
-            {projetsAccueil.map((p) => (
-              <li key={p.cle}>
-                {/* <a> et non <Link> : l'explorateur écoute le changement d'ancre du navigateur */}
-                <a href={`#${p.cle}`}>
-                  <span>
-                    <b>{p.besoin}</b>
-                    <small>{p.nom}</small>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
+        <p className="prod">
+          En production :{" "}
+          <Dehors className="lien" href="https://liggeyo.com">
+            liggeyo.com
+          </Dehors>{" "}
+          <Dehors className="lien" href="https://ndimbeul.app">
+            ndimbeul.app
+          </Dehors>
+        </p>
+        {/* <a> et non <Link> : la visite 3D n'est chargée que si on l'ouvre */}
+        <p className="visite">
+          <a className="lien" href="/visite">
+            Ou faites la visite en 3D
+          </a>
+        </p>
+      </Guide>
 
       <main>
-        <Explorateur>
-          <div className="autres">
-            <h3>Autres études de cas</h3>
-            <ul>
-              {autresEtudes.map((e) => (
-                <li key={e.href}>
-                  <Link href={e.href}>{e.nom}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Explorateur>
-
-        {/* Diouf Builds : liens simples vers TikTok, sans lecteur ni image distante. */}
-        <section className="builds" aria-labelledby="titre-builds">
+        <section className="bande" id="projets" aria-labelledby="titre-projets">
+          {/* ancienne adresse de cette partie, gardée pour les liens déjà partagés */}
+          <span id="realisations" />
           <div className="large">
-            <div className="builds-tete">
-              <h2 id="titre-builds">Diouf Builds</h2>
-              <p>
-                Moi, c’est <b>Mouhamadou Diouf</b>. Sous le nom Diouf Builds, j’explique en vidéos courtes des problèmes
-                concrets : encaisser en ligne, fiabiliser une IA, passer d’une application à un produit.
-              </p>
-              <a className="lien" href={TIKTOK} target="_blank" rel="noopener noreferrer">
-                @mouha.m.10 sur TikTok<span className="lu"> (nouvel onglet)</span>
-              </a>
+            <div className="tete">
+              <h2 id="titre-projets">Ce que j’ai construit</h2>
+              <p>De vrais produits. Ouvrez-les, essayez-les, puis dites-moi ce que vous en pensez.</p>
             </div>
-            <ul className="videos">
-              {videosAccueil.map((v) => (
-                <li key={v.url}>
-                  <div className="affiche">
-                    <svg className="motif" viewBox="0 0 100 100" aria-hidden="true">
-                      {v.motif.flatMap((ligne, j) =>
-                        [...ligne].map((c, i) => (
-                          <g key={`${i}-${j}`} className={c === "#" ? "ouvert" : "plein-mur"} transform={`translate(${i * 20} ${j * 20})`}>
-                            <path className="fond" d="M1 1h18v18H1z" />
-                            {c === "#" && (
-                              <>
-                                <path fill="#02303f" d="M1 1h18l-5 5H6z" />
-                                <path fill="#03425a" d="M1 1l5 5v8l-5 5z" />
-                                <path fill="#6fa9bd" d="M19 1v18l-5-5V6z" />
-                                <path fill="#2f7c97" d="M1 19l5-5h8l5 5z" />
-                              </>
-                            )}
-                          </g>
-                        )),
-                      )}
-                    </svg>
-                    <h3>
-                      <a href={v.url} target="_blank" rel="noopener noreferrer">
-                        {v.sujet}
-                        <span className="lu">, vidéo TikTok de {v.duree} secondes (nouvel onglet)</span>
-                      </a>
-                    </h3>
-                    <p className="lecture" aria-hidden="true">
-                      <svg width="34" height="34" viewBox="0 0 34 34">
-                        <path fill="#fff" d="M0 0h34v34H0z" />
-                        <path fill="#053d53" d="M13 10l12 7-12 7z" />
-                      </svg>
-                      {v.duree}&nbsp;s
-                    </p>
-                  </div>
-                  <p className="liee">
-                    {v.projet.lien}&nbsp;: <Link href={v.projet.href}>{v.projet.nom}</Link>
-                  </p>
-                </li>
-              ))}
+
+            <article className="grand" id="liggeyo" style={{ "--fond": "#ffcf9b" } as React.CSSProperties}>
+              <Captures cle="liggeyo" nom="Liggeyo Campus" />
+              <div>
+                <h3>Liggeyo Campus</h3>
+                <p className="role">Mon produit. Créateur, depuis 2025.</p>
+                <p>
+                  Chaque formateur a sa propre école en ligne. L’élève paie par Wave ou Orange Money et envoie sa référence ;
+                  le formateur vérifie, puis ouvre le cours.
+                </p>
+                <details>
+                  <summary>Le problème et mon choix</summary>
+                  <dl>
+                    <dt>Le problème</dt>
+                    <dd>Un formateur veut vendre ses cours en ligne et être payé par Wave ou Orange Money.</dd>
+                    <dt>Ma décision</dt>
+                    <dd>Le paiement mobile plutôt que la carte, et une école propre à chaque formateur, aux données séparées.</dd>
+                    <dt>Ce que j’ai fait</dt>
+                    <dd>Vidéos, quiz, certificats, suivi des élèves et paiement.</dd>
+                    <dt>Avec quoi</dt>
+                    <dd>Next.js, React, TypeScript, Supabase.</dd>
+                  </dl>
+                </details>
+                <div className="actions">
+                  <Dehors className="bt plein" href="https://liggeyo.com">
+                    Ouvrir liggeyo.com
+                  </Dehors>
+                  <Link className="lien" href="/projects/liggeyo">
+                    Étude de cas<span className="lu"> de Liggeyo Campus</span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            <article className="grand inv" id="ndimbeul" style={{ "--fond": "#bfd9d3" } as React.CSSProperties}>
+              <Captures cle="ndimbeul" nom="NDIMBEUL" />
+              <div>
+                <h3>NDIMBEUL</h3>
+                <p className="role">En équipe. Développeur, 2026.</p>
+                <p>
+                  Vendre sans stock au Sénégal : le vendeur choisit dans un catalogue prêt, à Dakar le client paie à la
+                  livraison, le vendeur garde sa marge.
+                </p>
+                <details>
+                  <summary>Le problème et le choix de l’équipe</summary>
+                  <dl>
+                    <dt>Le problème</dt>
+                    <dd>Un vendeur veut proposer des produits sans avoir de stock à lui.</dd>
+                    <dt>Le choix de l’équipe</dt>
+                    <dd>Un catalogue prêt à revendre et le paiement à la livraison.</dd>
+                  </dl>
+                </details>
+                <div className="actions">
+                  <Dehors className="bt plein" href="https://ndimbeul.app">
+                    Ouvrir ndimbeul.app
+                  </Dehors>
+                  <Link className="lien" href="/projects/ndimbeul">
+                    Étude de cas<span className="lu"> de NDIMBEUL</span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+
+            <ul className="petits">
+              <li id="import">
+                <div className="fen" style={{ "--fond": "#8fb3e6" } as React.CSSProperties}>
+                  <Image src="/accueil/import.webp" width={624} height={1280} sizes="260px" alt="Calculateur d’ImportManager SN" />
+                </div>
+                <h3>ImportManager SN</h3>
+                <p>Le vrai coût d’un import vers le Sénégal, puis le suivi du stock.</p>
+                <a className="lien" href="#essayer">
+                  L’essayer ici
+                </a>
+                <Dehors className="lien" href="https://github.com/LeM2003/importmanager-sn">
+                  Code<span className="lu"> d’ImportManager SN</span>
+                </Dehors>
+              </li>
+              <li id="muslim">
+                <div className="fen" style={{ "--fond": "#d8b765" } as React.CSSProperties}>
+                  <Image src="/accueil/muslim.webp" width={624} height={1280} sizes="260px" alt="Accueil de MuslimApp" />
+                </div>
+                <h3>MuslimApp</h3>
+                <p>Lire et écouter le Coran, retrouver les invocations, compter ses dhikr.</p>
+                <Dehors className="lien" href="https://lem2003.github.io/MuslimApp/">
+                  Ouvrir l’application
+                </Dehors>
+                <Dehors className="lien" href="https://github.com/LeM2003/MuslimApp">
+                  Code<span className="lu"> de MuslimApp</span>
+                </Dehors>
+              </li>
+              <li id="pos">
+                <div className="fen" style={{ "--fond": "#9fc6b4" } as React.CSSProperties}>
+                  <Image src="/projets/pos-tel.webp" width={780} height={1600} sizes="260px" alt="Accueil de Personal OS" />
+                </div>
+                <h3>Personal OS</h3>
+                <p>Études, budget et tâches au même endroit.</p>
+                <span className="pause">En pause, je le consolide</span>
+                <Link className="lien" href="/projects/personal-os-v2">
+                  Voir l’étude<span className="lu"> de Personal OS</span>
+                </Link>
+              </li>
             </ul>
+
+            <div className="autres">
+              <h3>Avec d’autres</h3>
+              <ul>
+                <li>
+                  <Link className="lien" href="/projects/daba-email-assistant">
+                    DABA, assistant e-mail avec Ibrahima Diouf
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lien" href="/projects/mce-senegal">
+                    MCE Sénégal, refonte du site avec Auryntix
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lien" href="/projects/olele-systems">
+                    Olèle Systems, site vitrine
+                  </Link>
+                </li>
+                <li>
+                  <Link className="lien" href="/projects/auryntix">
+                    Auryntix, site de l’agence
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section className="bloc" id="services" aria-labelledby="titre-services">
+        <section className="essai" id="essayer" aria-labelledby="titre-essai">
+          <div className="large">
+            <div className="texte">
+              <h2 id="titre-essai">Combien vous coûte vraiment un import ?</h2>
+              <p>
+                Entre le prix du fournisseur et votre boutique, il y a le change, le transitaire et la douane. Changez les
+                chiffres : le calcul suit.
+              </p>
+              <Image className="aide" src="/accueil/montre.webp" width={720} height={960} sizes="330px" alt="" />
+            </div>
+            <Calculateur />
+          </div>
+        </section>
+
+        <section className="bande" id="videos" aria-labelledby="titre-videos">
+          <div className="large videos">
+            <a href={videoAffiche.url} target="_blank" rel="noopener noreferrer">
+              <Image src="/accueil/v-dakar.webp" width={432} height={768} sizes="300px" alt="" />
+              <span className="lu">
+                Vidéo « {videoAffiche.titre} » sur TikTok (nouvel onglet)
+              </span>
+            </a>
+            <div>
+              <h2 id="titre-videos">Diouf Builds, en vidéo</h2>
+              <p className="chapo">Un outil, une histoire, jusqu’à ce que ce soit clair.</p>
+              <ul>
+                {videosAccueil.map((v) => (
+                  <li key={v.url}>
+                    <a href={v.url} target="_blank" rel="noopener noreferrer">
+                      {v.titre} <span>{v.duree} s</span>
+                      <span className="lu"> (vidéo TikTok, nouvel onglet)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Dehors className="lien" href={TIKTOK}>
+                @mouha.m.10 sur TikTok
+              </Dehors>
+            </div>
+          </div>
+        </section>
+
+        <section className="bande sable" id="services" aria-labelledby="titre-services">
           <div className="large">
             <div className="duo">
               <div>
                 <h2 id="titre-services">Ce que je peux faire pour vous</h2>
-                <p className="intro">
-                  Votre projet détermine le périmètre, les livrables et l’estimation. Sur devis, après étude de votre
-                  besoin.
+                <p className="chapo">
+                  Votre projet détermine le périmètre, les livrables et l’estimation. Sur devis, après étude de votre besoin.
                 </p>
                 <div className="actions">
-                  <a className="bouton plein" href={ESTIMATION_MAILTO}>
+                  <a className="bt plein" href={ESTIMATION}>
                     Demander une estimation
                   </a>
-                  <Link className="bouton" href="/services">
+                  <Link className="bt" href="/services">
                     Tous les services
                   </Link>
                 </div>
               </div>
               <div>
-                {expertise.map((e) => (
-                  <details key={e.title} className="offre">
-                    <summary>
-                      {e.title}
-                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                        <path d="M9 2v14M2 9h14" />
-                      </svg>
-                    </summary>
-                    <p>{e.detail}</p>
-                    <a className="lien" href={ESTIMATION_MAILTO}>
+                {offres.map(([titre, detail]) => (
+                  <details key={titre}>
+                    <summary>{titre}</summary>
+                    <p>{detail}</p>
+                    <a className="lien" href={ESTIMATION}>
                       Demander une estimation
                     </a>
                   </details>
@@ -270,37 +325,56 @@ export default function Home() {
               </div>
             </div>
             <ol className="etapes" aria-label="Comment on travaille ensemble">
-              {steps.map((s) => (
-                <li key={s}>{s}</li>
+              {etapes.map((e) => (
+                <li key={e}>{e}</li>
               ))}
             </ol>
           </div>
         </section>
 
         {/* Règle : uniquement des faits vérifiables. Aucun chiffre inventé, aucun témoignage fabriqué. */}
-        <section className="bloc" id="preuves" aria-labelledby="titre-preuves">
+        <section className="bande" id="preuves" aria-labelledby="titre-preuves">
           <div className="large">
             <h2 id="titre-preuves">Valeur, rigueur, expertise</h2>
             <div className="preuves">
-              {preuves.map((p) => (
-                <div key={p.titre}>
-                  <p className="quoi">{p.titre}</p>
-                  <h3>{p.accroche}</h3>
-                  <p>{p.detail}</p>
-                  {"lien" in p && (
-                    <a className="lien" href={p.lien.href} target="_blank" rel="noopener noreferrer">
-                      {p.lien.label}
-                    </a>
-                  )}
-                </div>
-              ))}
+              <div>
+                <h3>En production</h3>
+                <p>
+                  Liggeyo Campus, par Liggeyo Groupe, permet à une école de vendre ses formations en ligne, avec un paiement
+                  par Wave ou Orange Money.
+                </p>
+              </div>
+              <div>
+                <h3>Fait pour tenir dans la durée</h3>
+                <p>
+                  Plus de 1 400 tests automatisés. Chaque école est isolée des autres. Les contrats, avis et acceptations
+                  sont horodatés et tracés. Les limites sont documentées, pas cachées.
+                </p>
+              </div>
+              <div>
+                <h3>Produit, données et IA</h3>
+                <p>
+                  Deuxième sur neuf équipes au bootcamp IA et Machine Learning GalsenAI × Umef Tech Community, avec SénéCare
+                  AI.
+                </p>
+                <Dehors className="lien" href="https://lnkd.in/p/egf2ctnv">
+                  Lire le post LinkedIn
+                </Dehors>
+              </div>
             </div>
           </div>
         </section>
 
-        <div className="fin">
-          <section className="apropos" id="a-propos" aria-labelledby="titre-apropos">
-            <h2 id="titre-apropos">À propos</h2>
+        <section className="moi" id="a-propos" aria-labelledby="titre-apropos">
+          <Image
+            src="/mouhamadou-diouf.jpg"
+            width={600}
+            height={600}
+            sizes="(max-width: 760px) 100vw, 500px"
+            alt="Mouhamadou Diouf en tunique bleu-vert, devant un mur ocre en claustras"
+          />
+          <div>
+            <h2 id="titre-apropos">Et en vrai, c’est moi</h2>
             <dl className="faits">
               <div>
                 <dt>Travail</dt>
@@ -309,63 +383,80 @@ export default function Home() {
               <div>
                 <dt>Études</dt>
                 <dd>
-                  Master Data Science et IA, Swiss UMEF Dakar, en&nbsp;cours. Licence Statistiques et Informatique
-                  Décisionnelle, BEM&nbsp;Dakar.
+                  Master Data Science et IA, Swiss UMEF Dakar, en cours. Licence Statistiques et Informatique Décisionnelle,
+                  BEM Dakar, mémoire mention Très Bien.
                 </dd>
               </div>
               <div>
                 <dt>Outils</dt>
-                <dd>
-                  Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Supabase, Python, Claude, Groq, Gemini.
-                </dd>
+                <dd>Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Supabase, Python, Claude, Groq, Gemini.</dd>
               </div>
             </dl>
             <Link className="lien" href="/collaboration">
               Voir tout mon parcours
             </Link>
-          </section>
+          </div>
+        </section>
 
-          <section className="contact" id="contact" aria-labelledby="titre-contact">
-            <h2 id="titre-contact">Écrivez-moi</h2>
-            <p>Premier échange gratuit. Je réponds sous 24 h, depuis Dakar (GMT+0).</p>
-            <div className="actions deux">
-              <a className="bouton blanc whatsapp" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                Écrire sur WhatsApp
-              </a>
-              <a className="bouton" href={ESTIMATION_MAILTO}>
-                J’ai un projet
-              </a>
-              <a className="bouton" href={RECRUTE_MAILTO}>
-                Je recrute
-              </a>
+        <section className="contact" id="contact" aria-labelledby="titre-contact">
+          <div className="large">
+            <div className="txt">
+              <h2 id="titre-contact">Écrivez-moi</h2>
+              <p>Premier échange gratuit. Je réponds sous 24&nbsp;h, depuis Dakar (GMT+0).</p>
+              <div className="actions">
+                <Dehors className="bt blanc" href={BONJOUR}>
+                  Écrire sur WhatsApp
+                </Dehors>
+                <a className="bt" href={PROJET}>
+                  J’ai un projet
+                </a>
+                <a className="bt" href={RECRUTE}>
+                  Je recrute
+                </a>
+              </div>
+              <CopierAdresse email={EMAIL} />
+              <div className="liens">
+                <Dehors className="lien" href="https://www.linkedin.com/in/mouhamadoudiouf">
+                  LinkedIn
+                </Dehors>
+                <Dehors className="lien" href="https://github.com/LeM2003">
+                  GitHub
+                </Dehors>
+                <Dehors className="lien" href={TIKTOK}>
+                  TikTok
+                </Dehors>
+                <Dehors className="lien" href={X}>
+                  X
+                </Dehors>
+                <a className="lien" href={CV_PDF} target="_blank" rel="noopener">
+                  Mon CV (PDF)
+                </a>
+              </div>
             </div>
-            <CopierAdresse email={EMAIL} />
-            <p className="reseaux">
-              <a href="https://www.linkedin.com/in/mouhamadoudiouf" target="_blank" rel="noreferrer">
-                LinkedIn
-              </a>{" "}
-              <a href="https://github.com/LeM2003" target="_blank" rel="noreferrer">
-                GitHub
-              </a>{" "}
-              <a href={X} target="_blank" rel="noreferrer">
-                X
-              </a>{" "}
-              <a href={CV_PDF} target="_blank" rel="noopener">
-                Mon CV (PDF)
-              </a>
-            </p>
-          </section>
-        </div>
+            <Image src="/accueil/bravo.webp" width={720} height={960} sizes="(max-width: 760px) 300px, 440px" alt="" />
+          </div>
+        </section>
       </main>
 
-      <footer className="pied">
+      <footer>
         <div className="large">
           <span>© {new Date().getFullYear()} Mouhamadou Diouf, Diouf Builds, Dakar</span>
-          <nav aria-label="Liens secondaires">
-            <Link href="/collaboration">Parcours et CV</Link>
-            <Link href="/now">Maintenant</Link>
-            <Link href="/card">Carte</Link>
-            <Link href="/lab/rag">Lab</Link>
+          <nav className="liens" aria-label="Liens secondaires">
+            <Link className="lien" href="/collaboration">
+              Parcours et CV
+            </Link>
+            <Link className="lien" href="/now">
+              Maintenant
+            </Link>
+            <Link className="lien" href="/card">
+              Carte
+            </Link>
+            <Link className="lien" href="/lab/rag">
+              Lab
+            </Link>
+            <a className="lien" href="/visite">
+              Visite 3D
+            </a>
           </nav>
         </div>
       </footer>

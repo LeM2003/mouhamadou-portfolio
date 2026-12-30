@@ -35,10 +35,11 @@ export async function generateMetadata({
 }
 
 const statusLabels: Record<string, string> = {
-  production: "En production · clients réels",
+  production: "En production",
   active: "Développement actif",
   "open-source": "Open source · communautaire",
   archived: "Archivé",
+  paused: "En pause · je le consolide",
 };
 
 export default async function ProjectPage({ params }: { params: Params }) {
@@ -128,7 +129,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             ) : (
               <span className="inline-flex min-h-11 items-center gap-2 text-[var(--muted)]">
                 <span>·</span>
-                <span>Code privé · projet client</span>
+                <span>Code privé</span>
               </span>
             )}
           </div>

@@ -19,6 +19,9 @@ import type { ReactNode } from "react";
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
+  // Un décalage animé fausserait les éléments fixes de la visite 3D.
+  if (pathname === "/visite") return <>{children}</>;
+
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div

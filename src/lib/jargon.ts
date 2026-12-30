@@ -12,18 +12,18 @@ export const JARGON_BENEFITS: Record<string, string> = {
   "Vercel": "Hébergement haute disponibilité",
   "Cockpit (landing marketing)": "Acquisition & conversion directe",
   "LMS marque blanche multi-tenant": "Votre marque, zéro commission",
-  "Wave / Orange Money": "Paiement mobile instantané",
+  "Wave / Orange Money": "Paiement par téléphone, sans carte",
 
   // Stacks Personal OS
   "Groq": "Réponses IA quasi instantanées",
   "Framer Motion": "Interactions fluides & soignées",
 
   // Stacks MuslimApp
-  "PWA": "Fonctionne hors-ligne, installable comme une app",
+  "PWA": "S’ouvre dans le navigateur, sans magasin d’applications",
   "Open source": "Code auditable & transparent",
 
   // Stacks ImportManager SN
-  "Node.js": "Backend robuste & éprouvé",
+  "JavaScript": "Simple à reprendre",
   "Web app": "Accessible sans installation",
 
   // Stacks Auryntix

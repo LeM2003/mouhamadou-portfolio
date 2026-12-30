@@ -218,7 +218,7 @@ export default function CollaborationPage() {
                     {p.num}
                   </span>
                   <span className="font-mono text-sm text-[var(--muted)]">
-                    {p.status === "production" ? "● en prod" : "○ actif"}
+                    {p.status === "production" ? "● en prod" : p.status === "paused" ? "❚❚ en pause" : "○ actif"}
                   </span>
                 </div>
                 <div>

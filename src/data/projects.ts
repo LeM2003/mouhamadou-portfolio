@@ -26,7 +26,7 @@ export type Project = {
   name: string;
   tag: string;
   year: string;
-  status: "production" | "active" | "open-source" | "archived";
+  status: "production" | "active" | "open-source" | "archived" | "paused";
   /** Affiché sur la card home */
   context: string;
   /** Affiché sur la card home : la décision d'archi clé */
@@ -145,25 +145,25 @@ export const projects: Project[] = [
     num: "03",
     name: "Personal OS V2",
     tag: "Dashboard de vie",
-    year: "2026 — en cours",
-    status: "active",
-    context: "Outil personnel — école, finances, tâches, assistant IA",
-    decision: "Local-first avec Groq pour latence assistant <500ms",
-    cursorText: "Local-first · Groq",
+    year: "2026",
+    status: "paused",
+    context: "Études, budget et tâches au même endroit. En pause, je le consolide.",
+    decision: "Les données sur l’appareil d’abord, la synchronisation ensuite",
+    cursorText: "En pause",
     stack: ["Next.js 16", "Groq", "Framer Motion"],
     repoUrl: "https://github.com/LeM2003/personal-os-v2",
-    liveUrl: "https://personal-os.click",
+    liveUrl: null,
     caseStudy: {
       problem:
-        "J'avais besoin d'un dashboard personnel unique pour gérer école (Master Data Science / IA), finances, tâches, journal et assistant IA. Notion est trop lourd, Apple Notes trop limité, les outils SaaS facturent et stockent mes données. Je voulais local-first + assistant IA sous 500ms.",
+        "J'avais besoin d'un dashboard personnel unique pour gérer école (Master Data Science / IA), finances, tâches, journal et assistant IA. Notion est trop lourd, Apple Notes trop limité, les outils SaaS facturent et stockent mes données. Je voulais mes données sur mon appareil d'abord, avec un assistant IA.",
       solution:
-        "Next.js 16 avec App Router et migration TypeScript récente. Refonte UI complète en 2026 avec Framer Motion pour les micro-interactions. Groq API (Llama 3.3 70B) pour l'assistant IA sous 500ms de latence. Migration en cours de localStorage vers Supabase pour la sync multi-device (V2.3). 11 tables conçues avec RLS pour multi-tenancy future.",
+        "Next.js 16 avec App Router et migration TypeScript récente. Refonte UI complète en 2026 avec Framer Motion pour les micro-interactions. API Groq pour l'assistant IA. Passage progressif de localStorage vers Supabase pour synchroniser plusieurs appareils. Le projet est en pause : je le consolide avant de le rouvrir.",
       fullStack: [
         "Next.js 16.2 (App Router)",
         "React 19 · TypeScript 5",
         "Tailwind v4",
         "Framer Motion (micro-interactions)",
-        "Groq API · Llama 3.3 70B",
+        "API Groq",
         "Supabase (migration en cours)",
         "PWA · sw.js custom",
         "Playwright (tests E2E)",
@@ -171,9 +171,9 @@ export const projects: Project[] = [
       ],
       keyDecisions: [
         {
-          title: "Groq plutôt qu'OpenAI/Anthropic",
+          title: "Groq pour l'assistant",
           rationale:
-            "Latence 200-400ms vs 1-3s. Pour un assistant utilisé quotidiennement, c'est non-négociable. Tradeoff : modèles légèrement moins performants, mais Llama 3.3 70B suffit pour le contexte personnel.",
+            "Pour un assistant utilisé tous les jours, la vitesse de réponse compte. Les modèles proposés par Groq évoluent : à revoir avant la réouverture.",
         },
         {
           title: "Local-first avec migration progressive vers Supabase",
@@ -186,16 +186,10 @@ export const projects: Project[] = [
             "Contrôle fin du cache (HTML jamais caché → pas de stale content) et notifications custom. next-pwa = trop d'abstraction pour ce qu'on veut.",
         },
       ],
-      metrics: [
-        { label: "Latence assistant IA", value: "< 500ms" },
-        { label: "Stack", value: "Next.js 16 · TS 5" },
-        { label: "PWA", value: "Service Worker v6" },
-        { label: "Schéma DB prévu", value: "11 tables + RLS" },
-      ],
+      metrics: [],
       learnings: [
-        "Groq est sous-coté. Pour des tâches contextuelles courtes, c'est imbattable.",
-        "Refondre l'UI quand on a déjà des users = douloureux. Le faire AVANT le lancement large = libérateur.",
-        "Local-first n'est pas un compromis : c'est souvent la meilleure UX pour les outils perso.",
+        "Refondre l'interface quand on a déjà des utilisateurs est pénible. Mieux vaut le faire avant un lancement large.",
+        "Démarrer avec les données sur l'appareil n'est pas un compromis pour un outil personnel.",
       ],
     },
   },
@@ -206,52 +200,36 @@ export const projects: Project[] = [
     tag: "Application communautaire",
     year: "2026",
     status: "open-source",
-    context: "PWA Coran + dhikr, gratuite, offline-first",
-    decision: "PWA pure pour usage hors-ligne en zone faible réseau",
-    cursorText: "PWA · offline-first",
+    context: "Lire et écouter le Coran, retrouver les invocations, compter ses dhikr",
+    decision: "Une application web légère, sans publicité, sans framework",
+    cursorText: "PWA · gratuit",
     stack: ["PWA", "Open source"],
     repoUrl: "https://github.com/LeM2003/MuslimApp",
     liveUrl: "https://lem2003.github.io/MuslimApp/",
     caseStudy: {
       problem:
-        "Les apps musulmanes du Play Store sont blindées de pubs, demandent des permissions abusives (contacts, localisation), et ne marchent pas hors-ligne. En zone faible réseau (banlieue Dakar, brousse), elles deviennent inutilisables. Beaucoup de fidèles n'ont qu'un téléphone d'entrée de gamme.",
+        "Lire le Coran, retrouver une invocation ou compter ses dhikr sur un téléphone modeste, sans publicité ni permissions inutiles.",
       solution:
-        "PWA pure : Coran complet + invocations (dhikr) + compteur. Tout est embarqué dans le service worker au premier load → fonctionne 100% offline ensuite. Aucune pub, aucune permission abusive, aucun tracker. Hébergé sur GitHub Pages = gratuit pour toujours. Open source pour la communauté.",
+        "Une application web en HTML, CSS et JavaScript : Coran à lire et à écouter, invocations et compteur de dhikr. Hébergée gratuitement sur GitHub Pages, code ouvert.",
       fullStack: [
-        "HTML / CSS / JavaScript vanilla (pas de framework)",
-        "Service Worker (offline-first)",
-        "Web App Manifest (installable)",
+        "HTML / CSS / JavaScript (sans framework)",
+        "Service Worker",
+        "Web App Manifest",
         "GitHub Pages (hébergement gratuit)",
-        "JSON local pour les données Coran/dhikr",
       ],
       keyDecisions: [
         {
-          title: "Vanilla JS plutôt que React/Vue",
+          title: "JavaScript simple plutôt que React ou Vue",
           rationale:
-            "Bundle < 100 Ko · démarrage instantané sur téléphones d'entrée de gamme · pas de hydration React qui freeze 2s. Pour ce cas d'usage simple, frameworks = sur-engineering.",
+            "Pour ce besoin, un framework ajoute du poids sans rien apporter. Le code reste lisible et léger pour les téléphones modestes.",
         },
         {
-          title: "Offline-first via Service Worker",
-          rationale:
-            "Public cible = zones faible réseau. Tout doit marcher sans connexion après le premier load. Tester en mode Airplane → l'app reste pleinement fonctionnelle.",
-        },
-        {
-          title: "Zéro pub, zéro tracker",
-          rationale:
-            "Acte communautaire, pas commercial. Le respect du visiteur = la signature du projet.",
+          title: "Aucune publicité",
+          rationale: "C'est un projet pour la communauté, pas un produit commercial.",
         },
       ],
-      metrics: [
-        { label: "Bundle initial", value: "< 100 Ko" },
-        { label: "Fonctionne offline", value: "100% des features" },
-        { label: "Pubs", value: "0" },
-        { label: "Trackers", value: "0" },
-      ],
-      learnings: [
-        "Un projet utile communautaire enseigne 10x plus qu'un side project sans utilisateur réel.",
-        "Vanilla JS reste imbattable pour des apps simples mobile-first.",
-        "Open source + gratuit = visibilité long terme dans la communauté.",
-      ],
+      metrics: [],
+      learnings: [],
     },
   },
   {
@@ -261,43 +239,31 @@ export const projects: Project[] = [
     tag: "Gestion d'import",
     year: "2025 – 2026",
     status: "open-source",
-    context: "Outil métier pour entreprises sénégalaises d'import",
-    decision: "Stack legacy JS/Node maintenable par équipe locale",
+    context: "Le vrai coût d’un import vers le Sénégal, puis le suivi du stock",
+    decision: "JavaScript simple, sans serveur, facile à reprendre",
     cursorText: "Multi-currency · JS",
-    stack: ["Node.js", "Web app"],
+    stack: ["JavaScript", "Web app"],
     repoUrl: "https://github.com/LeM2003/importmanager-sn",
     liveUrl: "https://lem2003.github.io/importmanager-sn/",
     caseStudy: {
       problem:
-        "Les TPE sénégalaises qui importent (Chine, Europe) jonglent avec USD/CNY/EUR/XOF dans Excel. Les calculs incluent : prix FOB, frais douaniers, taux de change quotidiens, marge, prix final XOF. Une erreur = perte sèche. Aucun outil métier dédié au marché ouest-africain.",
+        "Qui importe vers le Sénégal jongle entre le dollar, le yuan, l'euro et le franc CFA : prix d'achat, change, transport, douane, marge. Une erreur de calcul coûte cher.",
       solution:
-        "Web app simple (JS vanilla + Node backend) qui calcule en temps réel : conversion devise, frais douaniers Sénégal, marge cible → prix de vente XOF. Interface en français, design adapté aux PC d'entrée de gamme et connexions lentes. Stack volontairement basique pour qu'une équipe locale puisse la maintenir.",
-      fullStack: [
-        "JavaScript vanilla",
-        "Node.js (calcul + API taux)",
-        "HTML / CSS sobre",
-        "Hébergement GitHub Pages",
-      ],
+        "Une application web en JavaScript, sans serveur : elle calcule le coût d'un import et le prix de vente en FCFA, puis suit le stock. Les données restent dans le navigateur.",
+      fullStack: ["JavaScript (sans framework)", "HTML / CSS", "Stockage dans le navigateur", "Hébergement GitHub Pages"],
       keyDecisions: [
         {
-          title: "Stack 'legacy' JS plutôt que Next.js/React",
-          rationale:
-            "Le client veut pouvoir faire évoluer l'outil avec un dev junior local (~80 000 FCFA/mois). React/Next.js demande un sénior. JS vanilla = code lisible par tout le monde.",
+          title: "JavaScript simple plutôt que Next.js ou React",
+          rationale: "Le code reste lisible par un développeur débutant, sans étape de construction.",
         },
         {
-          title: "Multi-devises hardcodé plutôt qu'API live",
-          rationale:
-            "API de taux de change = coût mensuel + dépendance externe. Pour le client, taux mis à jour manuellement chaque semaine suffit.",
+          title: "Taux de change saisi à la main",
+          rationale: "Pas de service payant ni de dépendance externe : chacun saisit le taux qu'on lui applique vraiment.",
         },
       ],
-      metrics: [
-        { label: "Stack maintenable", value: "Niveau junior" },
-        { label: "Devises", value: "USD · CNY · EUR · XOF" },
-        { label: "Hébergement", value: "Gratuit (GitHub Pages)" },
-      ],
+      metrics: [{ label: "Devises", value: "USD · CNY · EUR · XOF" }],
       learnings: [
-        "La meilleure stack = celle que ton client peut maintenir, pas celle qui est à la mode.",
-        "L'Afrique francophone a besoin d'outils métiers en français, conçus pour ses réalités (connexion, devices, formation).",
+        "La bonne technique est celle que son utilisateur peut garder, pas celle à la mode.",
       ],
     },
   },

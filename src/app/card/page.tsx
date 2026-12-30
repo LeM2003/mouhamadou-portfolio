@@ -90,7 +90,7 @@ const availableFor = [
     num: "02",
     title: "Collaboration long terme / CDI remote",
     detail:
-      "Équipes tech qui veulent un produit-builder polyvalent comprenant l'IA comme produit.",
+      "Équipes techniques qui veulent un développeur polyvalent, à l'aise avec l'IA dans un produit.",
   },
   {
     num: "03",
@@ -221,6 +221,8 @@ export default function CardPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {projects
             .filter((p) => p.status === "production" || p.status === "active")
+            // les projets montrés sur l’accueil d’abord
+            .sort((a, b) => Number(b.slug === "ndimbeul") - Number(a.slug === "ndimbeul"))
             .slice(0, 3)
             .map((p) => (
               <Link

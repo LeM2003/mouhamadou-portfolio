@@ -49,7 +49,7 @@ export const intents: Intent[] = [
       { kind: "project", slug: "personal-os-v2" },
     ],
     response: () =>
-      "Tous mes projets actifs sont Next.js 16 App Router avec React Server Components. Stack standardisée pour livrer vite sans sacrifier la perf.",
+      "Liggeyo Campus et mon portfolio sont construits avec Next.js 16 et React.",
   },
   {
     id: "supabase-db",
@@ -60,7 +60,7 @@ export const intents: Intent[] = [
       { kind: "project", slug: "personal-os-v2" },
     ],
     response: () =>
-      "Supabase + Postgres RLS comme backend par défaut. Liggeyo : JWT custom, validation Zod, RLS Postgres. Personal OS V2 en migration localStorage → Supabase avec sync Realtime.",
+      "Supabase + Postgres RLS comme backend par défaut. Liggeyo : JWT custom, validation Zod, RLS Postgres. Personal OS V2 (en pause) passe de localStorage à Supabase.",
   },
   {
     id: "ai-llm",
@@ -72,7 +72,7 @@ export const intents: Intent[] = [
       { kind: "external", url: "https://github.com/LeM2003", label: "Voir tous les projets IA sur GitHub" },
     ],
     response: () =>
-      "Personal OS V2 intègre Groq (Llama 3.3 70B) pour un assistant local-first <500ms. Master Data Science / IA en cours à Dakar. Je pense les LLMs comme un matériau de design produit, pas un add-on marketing.",
+      "Personal OS V2 (en pause) intègre un assistant IA via Groq. Master Data Science et IA en cours à Dakar. Pour moi l’IA est une décision de conception, pas un ajout publicitaire.",
   },
   {
     id: "rag-explained",
@@ -94,7 +94,7 @@ export const intents: Intent[] = [
       { kind: "route", path: "/card", label: "Carte de visite digitale" },
     ],
     response: () =>
-      "Disponible en freelance pour : sites/e-commerce/SaaS · intégration IA (LLM, RAG, chatbots) · audit produit. Fuseau Dakar = EU-friendly. WhatsApp ouvert 7h–23h.",
+      "Disponible en freelance pour : sites/e-commerce/SaaS · intégration IA (LLM, RAG, chatbots) · audit produit. Fuseau de Dakar (GMT+0), pratique avec l’Europe.",
   },
   {
     id: "collaboration-cdi",
@@ -141,7 +141,37 @@ export const intents: Intent[] = [
       { kind: "external", url: "https://github.com/LeM2003", label: "GitHub @LeM2003" },
     ],
     response: () =>
-      "MuslimApp = PWA communautaire gratuite (Coran, dhikr). ImportManager-SN = outil métier pour entreprises sénégalaises. Tout open source sur github.com/LeM2003.",
+      "MuslimApp : Coran, invocations et dhikr, gratuit. ImportManager SN : coût d’un import et suivi du stock. Code ouvert sur github.com/LeM2003.",
+  },
+  {
+    id: "cv",
+    keywords: ["cv", "curriculum", "diplome", "diplôme", "études", "etudes"],
+    category: "about",
+    actions: [
+      { kind: "external", url: "/CV-Mouhamadou-Diouf.pdf", label: "Mon CV (PDF)" },
+      { kind: "route", path: "/collaboration", label: "Parcours complet" },
+    ],
+    response: () => "Mon parcours, mes études et mes outils, en une page et en PDF.",
+  },
+  {
+    id: "import",
+    keywords: ["import", "douane", "transitaire", "stock", "chine", "calcul"],
+    category: "product",
+    actions: [
+      { kind: "route", path: "/#essayer", label: "Calculer un import sur l’accueil" },
+      { kind: "project", slug: "import-manager-sn" },
+    ],
+    response: () => "Le vrai coût d’un import vers le Sénégal, puis le suivi du stock.",
+  },
+  {
+    id: "videos",
+    keywords: ["video", "vidéo", "tiktok", "diouf builds"],
+    category: "about",
+    actions: [
+      { kind: "route", path: "/#videos", label: "Diouf Builds, en vidéo" },
+      { kind: "route", path: "/visite", label: "Visite 3D" },
+    ],
+    response: () => "Diouf Builds : un outil, une histoire, jusqu’à ce que ce soit clair.",
   },
   {
     id: "about-bio",
@@ -163,7 +193,7 @@ export const intents: Intent[] = [
       { kind: "project", slug: "import-manager-sn" },
     ],
     response: () =>
-      "Tunnel paiement adapté contexte africain : Wave, Orange Money, Free Money + Stripe pour international. Sur Liggeyo, le formateur encaisse via mobile money et délivre ses certificats.",
+      "Paiement adapté au Sénégal : Wave et Orange Money. Sur Liggeyo, l’élève envoie sa référence, le formateur vérifie puis ouvre le cours.",
   },
 ];
 
@@ -209,13 +239,13 @@ export const projectMeta: Record<
   "personal-os-v2": {
     name: "Personal OS V2",
     tag: "Dashboard de vie",
-    cursorText: "Local-first · Groq",
+    cursorText: "En pause",
     href: "https://github.com/LeM2003/personal-os-v2",
   },
   "muslim-app": {
     name: "MuslimApp",
     tag: "Application communautaire",
-    cursorText: "PWA · offline-first",
+    cursorText: "PWA · gratuit",
     href: "https://github.com/LeM2003/MuslimApp",
   },
   "import-manager-sn": {

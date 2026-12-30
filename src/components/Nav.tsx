@@ -8,9 +8,10 @@ export function Nav() {
         <Link
           href="/"
           className="inline-flex min-h-11 items-center text-xl md:text-2xl shrink-0"
-          aria-label="Accueil — Mouhamadou Diouf"
+          aria-label="Mouhamadou Diouf, Diouf Builds : accueil"
         >
           <span className="font-[family-name:var(--font-display)]">Mouhamadou Diouf</span>
+          <span className="ml-3 text-sm font-bold text-[var(--muted)]">Diouf Builds</span>
         </Link>
 
         <div className="flex items-center justify-between md:justify-end gap-4 md:gap-8 text-base font-bold">

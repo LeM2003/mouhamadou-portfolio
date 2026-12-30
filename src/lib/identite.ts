@@ -29,7 +29,7 @@ export const identite: Identite = {
   url: SITE_URL,
   jobTitle: "Développeur web et IA",
   description:
-    "Développeur web et IA à Dakar : je conçois et livre des produits web et IA — sites web et applications, tableaux de bord et automatisations IA pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
+    "Développeur web et IA à Dakar (Diouf Builds). Je pars d’un besoin réel et j’en fais une application : sites, applications, tableaux de bord et automatisations IA. Créateur de Liggeyo Campus.",
   email: "Mouhamadoud_Diouf@proton.me",
   // Photo carrée 600 px (public/). Google l’utilise pour le panneau de résultats.
   image: `${SITE_URL}/mouhamadou-diouf.jpg`,

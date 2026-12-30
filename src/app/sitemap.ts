@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${BASE}/services`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/collaboration`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/visite`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE}/now`, changeFrequency: "weekly", priority: 0.5 },
   ];
   const projectRoutes: MetadataRoute.Sitemap = projects.map((p) => ({

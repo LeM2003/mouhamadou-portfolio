@@ -7,6 +7,7 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { PageTransition } from "@/components/PageTransition";
 import { Loader } from "@/components/Loader";
 import { CommandPalette } from "@/components/CommandPalette";
+import { HorsVisite } from "@/components/HorsVisite";
 
 const instrument = Instrument_Sans({
   variable: "--font-instrument",
@@ -23,11 +24,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Mouhamadou Diouf — Développeur web et IA · Dakar",
   description:
-    "Mouhamadou Diouf (Diouf Builds), Développeur web et IA à Dakar : je conçois et livre des produits web et IA — sites, applications, tableaux de bord, automatisations — pour entrepreneurs et PME. Créateur de Liggeyo Campus (Liggeyo Groupe).",
+    "Mouhamadou Diouf (Diouf Builds), développeur web et IA à Dakar. Je pars d’un besoin réel et j’en fais une application. Créateur de Liggeyo Campus.",
   openGraph: {
     title: "Mouhamadou Diouf — Développeur web et IA · Dakar",
     description:
-      "Sites web, applications, tableaux de bord et automatisations IA conçus depuis Dakar.",
+      "Vous avez un besoin. J’en fais une application.",
     url: SITE_URL,
     siteName: "Mouhamadou Diouf · Diouf Builds",
     locale: "fr_FR",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mouhamadou Diouf — Développeur web et IA · Dakar",
     description:
-      "Sites web, applications, tableaux de bord et automatisations IA conçus depuis Dakar.",
+      "Vous avez un besoin. J’en fais une application.",
   },
 };
 export default function RootLayout({
@@ -51,9 +52,11 @@ export default function RootLayout({
       className={`${instrument.variable} ${youngSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Loader />
-        <SmoothScroll />
-        <CustomCursor />
+        <HorsVisite>
+          <Loader />
+          <SmoothScroll />
+          <CustomCursor />
+        </HorsVisite>
         <CommandPalette />
         <PageTransition>{children}</PageTransition>
       </body>
