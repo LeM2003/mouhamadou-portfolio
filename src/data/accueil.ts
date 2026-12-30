@@ -62,7 +62,6 @@ export const cas: Cas[] = [
 
 /** Vidéos publiques Diouf Builds. Identifiants en texte : ils dépassent la précision d'un nombre JS. */
 export const videosAccueil = [
-  { url: `${TIKTOK}/video/7719931786112929025`, titre: "Encaisser sans Stripe au Sénégal", duree: 24 },
   { url: `${TIKTOK}/video/7722155072276385076`, titre: "L’IA annonce zéro au lieu de 39", duree: 31 },
   { url: `${TIKTOK}/video/7717033029914447122`, titre: "Passer d’une application IA à un produit", duree: 51 },
 ];
