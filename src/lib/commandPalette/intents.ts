@@ -237,7 +237,7 @@ export const projectMeta: Record<
     href: "https://olelesystems.com/",
   },
   "personal-os-v2": {
-    name: "Personal OS V2",
+    name: "Personal OS",
     tag: "Dashboard de vie",
     cursorText: "En pause",
     href: "https://github.com/LeM2003/personal-os-v2",

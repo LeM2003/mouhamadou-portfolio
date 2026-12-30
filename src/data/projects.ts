@@ -143,7 +143,7 @@ export const projects: Project[] = [
   {
     slug: "personal-os-v2",
     num: "03",
-    name: "Personal OS V2",
+    name: "Personal OS",
     tag: "Dashboard de vie",
     year: "2026",
     status: "paused",
@@ -359,7 +359,7 @@ export const projects: Project[] = [
   {
     slug: "ndimbeul",
     num: "08",
-    name: "Ndimbeul",
+    name: "NDIMBEUL",
     tag: "Vente sans stock",
     year: "2026",
     status: "active",
