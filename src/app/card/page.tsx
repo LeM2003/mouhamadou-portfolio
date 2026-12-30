@@ -31,7 +31,7 @@ const CONTACT = {
   phoneDisplay: "+221 78 301 99 83",
   whatsappUrl: "https://wa.me/221783019983",
   website: SITE_URL,
-  note: "Développeur web et IA · Développeur et Data Analyst junior @Auryntix · Master DS/IA · Dakar · Open to freelance & collaborations",
+  note: "Développeur web et IA · Auryntix · Master DS/IA · Dakar · Open to freelance & collaborations",
 };
 
 // Génération vCard 3.0 — format standard reconnu par iOS / Android / Outlook

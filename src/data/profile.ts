@@ -36,9 +36,9 @@ export type SkillGroup = {
 export const experience: ExperienceEntry[] = [
   {
     id: "auryntix-po",
-    role: "Développeur et Data Analyst junior",
+    role: "Développement web et IA",
     org: "Auryntix",
-    period: "Juin 2026 — en cours",
+    period: "2026 — en cours",
     location: "Dakar, Sénégal (remote-friendly)",
     summary:
       "Premier poste professionnel, dans une agence IA et web à Dakar. Cadrage et développement du site de l'agence (Next.js, TypeScript).",

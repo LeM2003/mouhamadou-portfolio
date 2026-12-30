@@ -347,7 +347,7 @@ export default function Home() {
               <div>
                 <h3>Fait pour tenir dans la durée</h3>
                 <p>
-                  Plus de 1 400 tests automatisés. Chaque école est isolée des autres. Les contrats, avis et acceptations
+                  Plus de 1 300 tests automatisés. Chaque école est isolée des autres. Les contrats, avis et acceptations
                   sont horodatés et tracés. Les limites sont documentées, pas cachées.
                 </p>
               </div>
@@ -378,7 +378,7 @@ export default function Home() {
             <dl className="faits">
               <div>
                 <dt>Travail</dt>
-                <dd>Développeur et Data Analyst junior chez Auryntix, agence IA et web à Dakar, depuis juin 2026.</dd>
+                <dd>Auryntix, agence IA et web à Dakar, depuis 2026.</dd>
               </div>
               <div>
                 <dt>Études</dt>
