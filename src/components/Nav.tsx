@@ -7,7 +7,7 @@ export function Nav() {
       <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
         <Link
           href="/"
-          className="inline-flex min-h-11 flex-col justify-center sm:flex-row sm:items-center sm:justify-start sm:gap-3 text-xl md:text-2xl shrink-0"
+          className="inline-flex min-h-11 flex-col justify-center lg:flex-row lg:items-center lg:justify-start lg:gap-3 text-xl md:text-2xl shrink-0"
           aria-label="Mouhamadou Diouf, Diouf Builds : accueil"
         >
           <span className="font-[family-name:var(--font-display)]">Mouhamadou Diouf</span>

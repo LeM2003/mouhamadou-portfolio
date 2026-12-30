@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   title: titre,
   description,
   alternates: { canonical: "/visite" },
-  openGraph: { title: titre, description, url: "/visite", siteName: "Mouhamadou Diouf · Diouf Builds", locale: "fr_FR", type: "website" },
+  openGraph: { title: titre, description, url: "/visite", siteName: "Mouhamadou Diouf · Diouf Builds", locale: "fr_FR", type: "website", images: ["/opengraph-image"] },
+  twitter: { card: "summary_large_image", title: titre, description, images: ["/opengraph-image"] },
 };
 
 export default function VisitePage() {
