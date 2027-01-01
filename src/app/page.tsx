@@ -76,6 +76,7 @@ export default function Home() {
               <a href="#projets">Projets</a>
               <a href="#services">Services</a>
               <Link href="/collaboration">CV</Link>
+              <Link href="/en" lang="en">For recruiters</Link>
               <a className="apropos" href="#a-propos">
                 À propos
               </a>
@@ -95,6 +96,7 @@ export default function Home() {
           <a className="bt" href={CV_PDF} target="_blank" rel="noopener">
             Mon CV<span className="lu"> (PDF, nouvel onglet)</span>
           </a>
+          <Link href="/en" className="bt" lang="en">Recruiter portfolio (EN)</Link>
         </div>
         <p className="prod">
           En production :{" "}
